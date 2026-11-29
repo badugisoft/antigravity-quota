@@ -112,7 +112,7 @@ jobs:
             VERSION="${REF_NAME#v}"
           fi
           SHA256=$(shasum -a 256 "build/Antigravity-Quota-${VERSION}.zip" | awk '{print $1}')
-          gh api repos/badugisoft/homebrew-tab/dispatches \
+          gh api repos/badugisoft/homebrew-tap/dispatches \
             -f event_type=update-tap \
             -f "client_payload[kind]=cask" \
             -f "client_payload[name]=antigravity-quota" \
