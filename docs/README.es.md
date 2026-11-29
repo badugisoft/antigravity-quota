@@ -138,7 +138,7 @@ Antigravity ejecuta un demonio interno de servidor de lenguaje (`language_server
 
 ## Añadir widgets a macOS
 
-1. Instala **Antigravity Quota.app** en `/Applications` (mediante el DMG o `make build`).
+1. Instala **Antigravity Quota.app** en `/Applications` (mediante Homebrew, el DMG o `make build`).
 2. Haz clic derecho en el escritorio de macOS y selecciona **Editar widgets...** (o abre el **Centro de notificaciones** y pulsa **Editar widgets** abajo).
 3. Busca **Antigravity Quota** en la galería de widgets.
 4. Elige el widget **Pequeño (1x1)** o **Mediano (1x2)** y arrástralo al escritorio o al Centro de notificaciones.
@@ -156,7 +156,24 @@ Antigravity ejecuta un demonio interno de servidor de lenguaje (`language_server
 
 ## Instalación y compilación
 
-### 1. Descargar aplicación precompilada (DMG)
+### 1. Instalar mediante Homebrew (Recomendado)
+
+Puedes instalar Antigravity Quota con [Homebrew](https://brew.sh) registrando primero el tap o directamente en un solo comando:
+
+**Opción A — Registrar el tap e instalar:**
+
+```bash
+brew tap badugisoft/tap
+brew install --cask antigravity-quota
+```
+
+**Opción B — Instalar directamente en un solo comando:**
+
+```bash
+brew install --cask badugisoft/tap/antigravity-quota
+```
+
+### 2. Descargar aplicación precompilada (DMG)
 
 Descarga la última imagen de disco desde [GitHub Releases](https://github.com/badugisoft/antigravity-quota/releases):
 
@@ -165,7 +182,7 @@ Descarga la última imagen de disco desde [GitHub Releases](https://github.com/b
 3. Abre **Antigravity Quota** directamente desde **Aplicaciones** (las versiones oficiales están firmadas con Apple **Developer ID** y **notarizadas por Apple**).
    > *(Para versiones anteriores `v1.3.1` y previas, haz clic derecho > **Abrir**, o ejecuta `xattr -cr "/Applications/Antigravity Quota.app"`.)*
 
-### 2. Compilar e instalar mediante script desde el código fuente
+### 3. Compilar e instalar mediante script desde el código fuente
 
 Ejecuta el script de compilación automatizado desde la raíz del repositorio:
 
@@ -184,7 +201,7 @@ El script realizará automáticamente los siguientes pasos:
 5. Instalar directamente en `/Applications/Antigravity Quota.app`.
 6. Iniciar automáticamente la aplicación en la barra de menús.
 
-### 3. Compilación manual con SwiftPM
+### 4. Compilación manual con SwiftPM
 
 ```bash
 swift build -c release

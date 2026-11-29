@@ -271,7 +271,23 @@
 
         <div class="install-grid">
           <article class="install-card">
-            <h3 data-i18n="inst_dmg_title">Option 1: Download Pre-built DMG</h3>
+            <h3 data-i18n="inst_brew_title">Option 1: Install via Homebrew</h3>
+            <p class="install-desc" data-i18n="inst_brew_desc">Install and update effortlessly via Homebrew Cask—either register the tap first or run a single direct command.</p>
+            <p class="install-sublabel" data-i18n="inst_brew_tap_label">Register tap and install</p>
+            <div class="code-box">
+              <code id="cmd-brew-tap">brew tap badugisoft/tap
+brew install --cask antigravity-quota</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-brew-tap" data-i18n="btn_copy">Copy</button>
+            </div>
+            <p class="install-sublabel" data-i18n="inst_brew_direct_label">Or install directly in one command</p>
+            <div class="code-box">
+              <code id="cmd-brew-direct">brew install --cask badugisoft/tap/antigravity-quota</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-brew-direct" data-i18n="btn_copy">Copy</button>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <h3 data-i18n="inst_dmg_title">Option 2: Download Pre-built DMG</h3>
             <ol class="install-steps">
               <li data-i18n="inst_dmg_1">Download the latest <code>Antigravity-Quota-&lt;version&gt;.dmg</code> from GitHub Releases.</li>
               <li data-i18n="inst_dmg_2">Drag <strong>Antigravity Quota.app</strong> into your <strong>Applications</strong> folder.</li>
@@ -283,7 +299,7 @@
           </article>
 
           <article class="install-card">
-            <h3 data-i18n="inst_src_title">Option 2: Build from Source</h3>
+            <h3 data-i18n="inst_src_title">Option 3: Build from Source</h3>
             <p class="install-desc" data-i18n="inst_src_desc">Requires Xcode 15.0+ or Swift 5.9+. The build script compiles Release binaries, packages the WidgetKit extension, signs inside-out, installs to <code>/Applications</code>, and launches the app.</p>
             <div class="code-box">
               <code id="cmd-build">git clone https://github.com/badugisoft/antigravity-quota.git &amp;&amp; cd antigravity-quota &amp;&amp; make build</code>

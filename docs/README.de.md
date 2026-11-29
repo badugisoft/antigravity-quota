@@ -138,7 +138,7 @@ Antigravity betreibt einen internen Language-Server-Daemon (`language_server`), 
 
 ## Widgets zu macOS hinzufügen
 
-1. Installieren Sie **Antigravity Quota.app** in `/Applications` (über DMG oder `make build`).
+1. Installieren Sie **Antigravity Quota.app** in `/Applications` (über Homebrew, DMG oder `make build`).
 2. Klicken Sie mit der rechten Maustaste auf den macOS-Schreibtisch und wählen Sie **Widgets bearbeiten...** (oder öffnen Sie die **Mitteilungszentrale** und klicken unten auf **Widgets bearbeiten**).
 3. Suchen Sie in der Widget-Galerie nach **Antigravity Quota**.
 4. Wählen Sie das **kleine (1x1)** oder **mittlere (1x2)** Widget und ziehen Sie es auf den Schreibtisch oder in die Mitteilungszentrale.
@@ -156,7 +156,24 @@ Antigravity betreibt einen internen Language-Server-Daemon (`language_server`), 
 
 ## Installation & Build
 
-### 1. Vorkompilierte App herunterladen (DMG)
+### 1. Über Homebrew installieren (Empfohlen)
+
+Sie können Antigravity Quota über [Homebrew](https://brew.sh) installieren, indem Sie zuerst das Tap registrieren oder alles in einem Befehl ausführen:
+
+**Option A — Tap registrieren und installieren:**
+
+```bash
+brew tap badugisoft/tap
+brew install --cask antigravity-quota
+```
+
+**Option B — Direkt mit einem Befehl installieren:**
+
+```bash
+brew install --cask badugisoft/tap/antigravity-quota
+```
+
+### 2. Vorkompilierte App herunterladen (DMG)
 
 Laden Sie das neueste Disk-Image unter [GitHub Releases](https://github.com/badugisoft/antigravity-quota/releases) herunter:
 
@@ -165,7 +182,7 @@ Laden Sie das neueste Disk-Image unter [GitHub Releases](https://github.com/badu
 3. Starten Sie **Antigravity Quota** direkt aus dem Programme-Ordner (offizielle Releases sind mit Apple **Developer ID** signiert und **von Apple notarisiert**).
    > *(Bei älteren Releases `v1.3.1` und früher: Rechtsklick > **Öffnen** oder `xattr -cr "/Applications/Antigravity Quota.app"` ausführen.)*
 
-### 2. Aus dem Quellcode per Skript bauen & installieren
+### 3. Aus dem Quellcode per Skript bauen & installieren
 
 Führen Sie das automatisierte Build-Skript im Repository-Stammverzeichnis aus:
 
@@ -184,7 +201,7 @@ Das Skript übernimmt automatisch:
 5. Installation nach `/Applications/Antigravity Quota.app`.
 6. Automatischer Start der Menüleisten-App.
 
-### 3. Manueller Build mit SwiftPM
+### 4. Manueller Build mit SwiftPM
 
 ```bash
 swift build -c release

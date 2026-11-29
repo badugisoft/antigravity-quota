@@ -139,7 +139,7 @@ Antigravity runs an internal language server daemon (`language_server`) listenin
 
 ## Adding Widgets to macOS
 
-1. Install **Antigravity Quota.app** into `/Applications` (via DMG or `make build`).
+1. Install **Antigravity Quota.app** into `/Applications` (via Homebrew, DMG, or `make build`).
 2. Right-click on your macOS desktop and choose **Edit Widgets...** (or open **Notification Center** and click **Edit Widgets** at the bottom).
 3. Search for **Antigravity Quota** in the widget gallery.
 4. Choose either the **Small (1x1)** or **Medium (1x2)** widget and drag it onto your desktop or Notification Center.
@@ -157,7 +157,24 @@ Antigravity runs an internal language server daemon (`language_server`) listenin
 
 ## Installation & Building
 
-### 1. Download Pre-built App (DMG)
+### 1. Install via Homebrew (Recommended)
+
+You can install Antigravity Quota via [Homebrew](https://brew.sh) either by adding the tap first or in a single command:
+
+**Option A — Register the tap and install:**
+
+```bash
+brew tap badugisoft/tap
+brew install --cask antigravity-quota
+```
+
+**Option B — Install directly in one command:**
+
+```bash
+brew install --cask badugisoft/tap/antigravity-quota
+```
+
+### 2. Download Pre-built App (DMG)
 
 Download the latest disk image from [GitHub Releases](https://github.com/badugisoft/antigravity-quota/releases):
 
@@ -166,7 +183,7 @@ Download the latest disk image from [GitHub Releases](https://github.com/badugis
 3. Launch **Antigravity Quota** directly from **Applications**—official releases are signed with an Apple **Developer ID** certificate and **notarized by Apple**.
    > *(For older historical releases `v1.3.1` and earlier, right-click the app > **Open**, or run `xattr -cr "/Applications/Antigravity Quota.app"`.)*
 
-### 2. Build and Install via Script from Source
+### 3. Build and Install via Script from Source
 
 Run the included automated build script from the repository root:
 
@@ -185,7 +202,7 @@ The script will:
 5. Install it directly into `/Applications/Antigravity Quota.app`.
 6. Launch the menu bar app automatically.
 
-### 3. Manual Build with SwiftPM
+### 4. Manual Build with SwiftPM
 
 ```bash
 swift build -c release

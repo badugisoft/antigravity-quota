@@ -138,7 +138,7 @@ Antigravity はローカルの一時 TCP ポートで待機する内部言語サ
 
 ## macOS へのウィジェット追加手順
 
-1. DMG または `make build` で **Antigravity Quota.app** を `/Applications` にインストールします。
+1. Homebrew、DMG または `make build` で **Antigravity Quota.app** を `/Applications` にインストールします。
 2. macOS のデスクトップを右クリックして **ウィジェットを編集...** を選択します（または **通知センター** を開いて下部の **ウィジェットを編集** をクリック）。
 3. ウィジェットギャラリーで **Antigravity Quota** を検索します。
 4. **小 (1x1)** または **中 (1x2)** ウィジェットを選び、デスクトップまたは通知センターへドラッグします。
@@ -156,7 +156,24 @@ Antigravity はローカルの一時 TCP ポートで待機する内部言語サ
 
 ## インストールとビルド
 
-### 1. ビルド済みアプリをダウンロード (DMG)
+### 1. Homebrew でインストール（推奨）
+
+[Homebrew](https://brew.sh) を使い、Tap を登録してからインストールする方法と、1 つのコマンドで直接インストールする方法のどちらでも利用できます：
+
+**方法 A — Tap を登録してインストール：**
+
+```bash
+brew tap badugisoft/tap
+brew install --cask antigravity-quota
+```
+
+**方法 B — パスを指定して 1 コマンドで直接インストール：**
+
+```bash
+brew install --cask badugisoft/tap/antigravity-quota
+```
+
+### 2. ビルド済みアプリをダウンロード (DMG)
 
 [GitHub Releases](https://github.com/badugisoft/antigravity-quota/releases) から最新のディスクイメージをダウンロードします：
 
@@ -165,7 +182,7 @@ Antigravity はローカルの一時 TCP ポートで待機する内部言語サ
 3. **Applications（アプリケーション）** から **Antigravity Quota** をそのまま起動します（公式リリースは Apple **Developer ID** 署名および **Apple 公証**済みのため、Gatekeeper の警告なしで起動できます）。
    > *（`v1.3.1` 以前の旧バージョンをご利用の場合は、アプリを右クリック > **開く**、または `xattr -cr "/Applications/Antigravity Quota.app"` を実行してください。）*
 
-### 2. スクリプトでソースからビルド＆インストール
+### 3. スクリプトでソースからビルド＆インストール
 
 リポジトリルートで自動ビルドスクリプトを実行します：
 
@@ -184,7 +201,7 @@ make build
 5. `/Applications/Antigravity Quota.app` へ自動インストール。
 6. メニューバーアプリを自動起動。
 
-### 3. SwiftPM による手動ビルド
+### 4. SwiftPM による手動ビルド
 
 ```bash
 swift build -c release

@@ -138,7 +138,7 @@ Antigravity는 임시 로컬 TCP 포트에서 대기하는 내부 언어 서버 
 
 ## macOS 위젯 추가 방법
 
-1. DMG 또는 `make build`를 이용해 **Antigravity Quota.app**을 `/Applications`에 설치합니다.
+1. Homebrew, DMG 또는 `make build`를 이용해 **Antigravity Quota.app**을 `/Applications`에 설치합니다.
 2. macOS 데스크톱에서 우클릭 후 **위젯 편집...**을 선택합니다(또는 **알림 센터** 하단의 **위젯 편집** 클릭).
 3. 위젯 갤러리에서 **Antigravity Quota**를 검색합니다.
 4. **작은 크기(1x1)** 또는 **중간 크기(1x2)** 위젯을 선택해 데스크톱이나 알림 센터로 드래그합니다.
@@ -156,7 +156,24 @@ Antigravity는 임시 로컬 TCP 포트에서 대기하는 내부 언어 서버 
 
 ## 설치 및 빌드
 
-### 1. 사전 빌드된 앱 다운로드 (DMG)
+### 1. Homebrew로 설치 (권장)
+
+[Homebrew](https://brew.sh)를 사용해 탭을 먼저 등록하거나 한 번에 설치할 수 있습니다:
+
+**방법 A — 탭을 등록한 뒤 설치:**
+
+```bash
+brew tap badugisoft/tap
+brew install --cask antigravity-quota
+```
+
+**방법 B — 경로를 지정해 한 번에 설치:**
+
+```bash
+brew install --cask badugisoft/tap/antigravity-quota
+```
+
+### 2. 사전 빌드된 앱 다운로드 (DMG)
 
 [GitHub Releases](https://github.com/badugisoft/antigravity-quota/releases)에서 최신 디스크 이미지를 다운로드하세요:
 
@@ -165,7 +182,7 @@ Antigravity는 임시 로컬 TCP 포트에서 대기하는 내부 언어 서버 
 3. **Applications(응용 프로그램)**에서 **Antigravity Quota**를 바로 실행합니다(공식 릴리즈는 Apple **Developer ID** 서명 및 **Apple 공증**이 완료되어 Gatekeeper 경고 없이 실행됩니다).
    > *(구버전 `v1.3.1` 이하를 사용하는 경우 앱 우클릭 > **열기** 또는 `xattr -cr "/Applications/Antigravity Quota.app"` 실행)*
 
-### 2. 스크립트로 소스 빌드 및 설치
+### 3. 스크립트로 소스 빌드 및 설치
 
 저장소 루트에서 자동 빌드 스크립트를 실행합니다:
 
@@ -184,7 +201,7 @@ make build
 5. `/Applications/Antigravity Quota.app`으로 설치.
 6. 메뉴바 앱 자동 실행.
 
-### 3. SwiftPM 수동 빌드
+### 4. SwiftPM 수동 빌드
 
 ```bash
 swift build -c release

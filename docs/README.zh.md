@@ -138,7 +138,7 @@ Antigravity 会在本地临时 TCP 端口上运行内部语言服务器守护进
 
 ## 在 macOS 上添加小组件
 
-1. 通过 DMG 或 `make build` 将 **Antigravity Quota.app** 安装至 `/Applications`。
+1. 通过 Homebrew、DMG 或 `make build` 将 **Antigravity Quota.app** 安装至 `/Applications`。
 2. 在 macOS 桌面上右键点击并选择 **编辑小组件...**（或打开 **通知中心** 并点击底部的 **编辑小组件**）。
 3. 在小组件库中搜索 **Antigravity Quota**。
 4. 选择 **小号 (1x1)** 或 **中号 (1x2)** 小组件并拖放到桌面或通知中心即可。
@@ -156,7 +156,24 @@ Antigravity 会在本地临时 TCP 端口上运行内部语言服务器守护进
 
 ## 安装与构建
 
-### 1. 下载预编译应用 (DMG)
+### 1. 通过 Homebrew 安装（推荐）
+
+您可以通过 [Homebrew](https://brew.sh) 先添加 Tap 后安装，或使用完整路径一条命令直接安装：
+
+**方式 A — 添加 Tap 后安装：**
+
+```bash
+brew tap badugisoft/tap
+brew install --cask antigravity-quota
+```
+
+**方式 B — 使用完整路径一条命令安装：**
+
+```bash
+brew install --cask badugisoft/tap/antigravity-quota
+```
+
+### 2. 下载预编译应用 (DMG)
 
 从 [GitHub Releases](https://github.com/badugisoft/antigravity-quota/releases) 下载最新磁盘镜像：
 
@@ -165,7 +182,7 @@ Antigravity 会在本地临时 TCP 端口上运行内部语言服务器守护进
 3. 直接从 **Applications（应用程序）** 文件夹启动 **Antigravity Quota**（官方版本已通过 Apple **Developer ID** 签名并完成 **Apple 公证**，无 Gatekeeper 警告）。
    > *（若安装 `v1.3.1` 及更早的旧版本，请右键点击应用 > **打开**，或运行 `xattr -cr "/Applications/Antigravity Quota.app"`。）*
 
-### 2. 通过脚本从源码构建并安装
+### 3. 通过脚本从源码构建并安装
 
 在仓库根目录运行自动化构建脚本：
 
@@ -184,7 +201,7 @@ make build
 5. 自动安装至 `/Applications/Antigravity Quota.app`。
 6. 自动启动菜单栏应用。
 
-### 3. 使用 SwiftPM 手动构建
+### 4. 使用 SwiftPM 手动构建
 
 ```bash
 swift build -c release

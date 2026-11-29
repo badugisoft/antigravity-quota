@@ -550,6 +550,13 @@ code {
   font-size: 0.94rem;
 }
 
+.install-sublabel {
+  margin: 0.15rem 0 -0.55rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
 .code-box {
   display: flex;
   align-items: center;
