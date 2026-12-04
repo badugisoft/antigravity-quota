@@ -35,6 +35,12 @@ jobs:
           mkdir -p _site/assets
           cp -r site/* _site/
           cp -r assets/* _site/assets/
+          SHORT_SHA="${GITHUB_SHA::7}"
+          sed -i -E \
+            -e "s|href=\"styles\\.css\"|href=\"styles.css?v=${SHORT_SHA}\"|g" \
+            -e "s|src=\"i18n\\.js\"|src=\"i18n.js?v=${SHORT_SHA}\"|g" \
+            -e "s|src=\"assets/([^\"]+)\"|src=\"assets/\\1?v=${SHORT_SHA}\"|g" \
+            _site/index.html
           touch _site/.nojekyll
 
       - name: Setup Pages
