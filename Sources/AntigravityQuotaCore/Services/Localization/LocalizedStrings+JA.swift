@@ -168,6 +168,16 @@ extension LocalizedStringKey {
             return "接続失敗: \(details)"
         case .sshNotice:
             return "パスワードなしで接続できるよう、SSH鍵認証が事前に設定されている必要があります。"
+        case .updatesSection:
+            return "アップデート"
+        case .versionLabel:
+            return "バージョン"
+        case .checkForUpdates:
+            return "アップデートを確認…"
+        case .automaticallyChecksForUpdates:
+            return "アップデートを自動的に確認"
+        case .automaticallyDownloadsUpdates:
+            return "アップデートを自動的にダウンロード"
         }
     }
 }

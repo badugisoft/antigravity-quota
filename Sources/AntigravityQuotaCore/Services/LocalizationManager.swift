@@ -51,6 +51,24 @@ public enum AppLanguage: String, CaseIterable, Identifiable {
         case .es: return Locale(identifier: "es_ES")
         }
     }
+
+    /// BCP-47 / AppleLanguages code matching macOS & Sparkle `.lproj` bundles.
+    public var appleLanguageCode: String {
+        switch self {
+        case .en: return "en"
+        case .ko: return "ko"
+        case .zh: return "zh-Hans"
+        case .ja: return "ja"
+        case .de: return "de"
+        case .fr: return "fr"
+        case .es: return "es"
+        }
+    }
+
+    /// Synchronizes macOS `AppleLanguages` so system/framework UIs (such as Sparkle) follow the app language.
+    public static func syncAppleLanguages(for language: AppLanguage, defaults: UserDefaults = .standard) {
+        defaults.set([language.appleLanguageCode], forKey: "AppleLanguages")
+    }
     
     /// Current language preference resolved from UserDefaults or system locale (thread-safe).
     public static var currentPreference: AppLanguage {
@@ -79,6 +97,9 @@ public final class LocalizationManager: ObservableObject {
     @Published public var currentLanguage: AppLanguage {
         didSet {
             UserDefaults.standard.set(currentLanguage.rawValue, forKey: Self.userDefaultsKey)
+            if Bundle.main.bundleURL.pathExtension == "app" {
+                AppLanguage.syncAppleLanguages(for: currentLanguage)
+            }
         }
     }
     
@@ -202,6 +223,13 @@ public enum LocalizedStringKey {
     case testConnectionSuccess
     case testConnectionFailed(details: String)
     case sshNotice
+
+    // Updates
+    case updatesSection
+    case versionLabel
+    case checkForUpdates
+    case automaticallyChecksForUpdates
+    case automaticallyDownloadsUpdates
     
     public func string(for language: AppLanguage) -> String {
         switch language {

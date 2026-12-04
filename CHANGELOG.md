@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Automatic in-app updates powered by **Sparkle 2** (`UpdateManager`), with **Check for Updates…** and toggles for automatic update checks and downloads in Settings (`SettingsView`) across all 7 languages.
+- Synchronized macOS `AppleLanguages` and `CFBundleLocalizations` with the app's selected language so Sparkle's update UI follows the chosen app language (`LocalizationManager`, `main.swift`, `scripts/build_app.sh`).
+- Automated EdDSA-signed `appcast.xml` generation, numeric `CFBundleVersion` computation, and inside-out `Sparkle.framework` embedding/signing in build and release workflows (`scripts/build_app.sh`, `.github/workflows/release.yml`).
+
 ### Changed
 - Unified the Settings window layout across General, Remote, and Notifications tabs using native macOS grouped form style (`.formStyle(.grouped)`), updated window sizing, and synced window title with language changes (`SettingsView`, `SettingsWindowController`).
 - Removed the duplicate language switcher from the menu bar popover header so language selection lives in Settings (`MenuBarPopoverView`).

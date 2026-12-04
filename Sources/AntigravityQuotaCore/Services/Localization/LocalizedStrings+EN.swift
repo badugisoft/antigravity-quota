@@ -168,6 +168,16 @@ extension LocalizedStringKey {
             return "Connection failed: \(details)"
         case .sshNotice:
             return "SSH key-based authentication must be configured in advance so it can connect without a password prompt."
+        case .updatesSection:
+            return "Updates"
+        case .versionLabel:
+            return "Version"
+        case .checkForUpdates:
+            return "Check for Updates…"
+        case .automaticallyChecksForUpdates:
+            return "Automatically Check for Updates"
+        case .automaticallyDownloadsUpdates:
+            return "Automatically Download Updates"
         }
     }
 }

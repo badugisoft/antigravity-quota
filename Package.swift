@@ -16,7 +16,9 @@ let package = Package(
             targets: ["AntigravityQuotaWidgetExtension"]
         )
     ],
-    dependencies: [],
+    dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0")
+    ],
     targets: [
         .target(
             name: "AntigravityQuotaCore",
@@ -25,7 +27,10 @@ let package = Package(
         ),
         .executableTarget(
             name: "AntigravityQuota",
-            dependencies: ["AntigravityQuotaCore"],
+            dependencies: [
+                "AntigravityQuotaCore",
+                .product(name: "Sparkle", package: "Sparkle")
+            ],
             path: "Sources/AntigravityQuota",
             resources: [
                 .process("Resources")

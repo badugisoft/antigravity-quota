@@ -168,6 +168,16 @@ extension LocalizedStringKey {
             return "连接失败: \(details)"
         case .sshNotice:
             return "必须预先配置 SSH 密钥免密登录认证，以便无需密码即可连接。"
+        case .updatesSection:
+            return "更新"
+        case .versionLabel:
+            return "版本"
+        case .checkForUpdates:
+            return "检查更新…"
+        case .automaticallyChecksForUpdates:
+            return "自动检查更新"
+        case .automaticallyDownloadsUpdates:
+            return "自动下载更新"
         }
     }
 }

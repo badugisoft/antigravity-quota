@@ -168,6 +168,16 @@ extension LocalizedStringKey {
             return "연결 실패: \(details)"
         case .sshNotice:
             return "비밀번호 입력 없이 접속할 수 있도록 SSH Key 기반 인증이 사전에 설정되어 있어야 합니다."
+        case .updatesSection:
+            return "업데이트"
+        case .versionLabel:
+            return "버전"
+        case .checkForUpdates:
+            return "업데이트 확인…"
+        case .automaticallyChecksForUpdates:
+            return "자동으로 업데이트 확인"
+        case .automaticallyDownloadsUpdates:
+            return "자동으로 업데이트 다운로드"
         }
     }
 }

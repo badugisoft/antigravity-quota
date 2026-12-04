@@ -7,7 +7,7 @@
    - Respond in the user's language.
    - Preserve 7-language support (`EN`, `KO`, `ZH`, `JA`, `DE`, `FR`, `ES`) in `Sources/AntigravityQuotaCore/Services/Localization/`.
    - Keep `README.md` and `docs/README.<lang>.md` (`ko`, `zh`, `ja`, `de`, `fr`, `es`) synchronized.
-3. **Zero External Dependencies**: Pure Swift / SwiftUI / AppKit / WidgetKit only (`Package.swift` must remain dependency-free).
+3. **Minimal External Dependencies**: Pure Swift / SwiftUI / AppKit / WidgetKit, with **Sparkle 2** as the sole external dependency for in-app automatic updates (do not add other external dependencies).
 4. **Local Verification**: Always run `make build` after code changes so `/Applications/Antigravity Quota.app` is compiled, signed, installed, and launched.
 
 ## Commands

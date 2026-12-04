@@ -168,6 +168,16 @@ extension LocalizedStringKey {
             return "Error de conexión: \(details)"
         case .sshNotice:
             return "La autenticación por clave SSH debe configurarse previamente para conectarse sin solicitar contraseña."
+        case .updatesSection:
+            return "Actualizaciones"
+        case .versionLabel:
+            return "Versión"
+        case .checkForUpdates:
+            return "Buscar actualizaciones…"
+        case .automaticallyChecksForUpdates:
+            return "Buscar actualizaciones automáticamente"
+        case .automaticallyDownloadsUpdates:
+            return "Descargar actualizaciones automáticamente"
         }
     }
 }

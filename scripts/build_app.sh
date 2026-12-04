@@ -10,17 +10,22 @@ swift build -c release
 
 APP_NAME="Antigravity Quota.app"
 APP_VERSION="${APP_VERSION:-1.4.1}"
+BASE_VERSION="${APP_VERSION%%-*}"
+IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+BUILD_NUMBER=$((10#${MAJOR:-0} * 10000 + 10#${MINOR:-0} * 100 + 10#${PATCH:-0}))
 BUILD_DIR="$ROOT_DIR/build"
 APP_DIR="$BUILD_DIR/$APP_NAME"
 CONTENTS_DIR="$APP_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 RESOURCES_DIR="$CONTENTS_DIR/Resources"
+FRAMEWORKS_DIR="$CONTENTS_DIR/Frameworks"
 PLUGINS_DIR="$CONTENTS_DIR/PlugIns"
 
 echo "==> Creating macOS App Bundle at $APP_DIR..."
 rm -rf "$APP_DIR"
 mkdir -p "$MACOS_DIR"
 mkdir -p "$RESOURCES_DIR"
+mkdir -p "$FRAMEWORKS_DIR"
 mkdir -p "$PLUGINS_DIR"
 
 BIN_PATH="$ROOT_DIR/.build/release/AntigravityQuota"
@@ -37,6 +42,17 @@ echo "==> Copying main binary from $BIN_PATH..."
 cp "$BIN_PATH" "$MACOS_DIR/AntigravityQuota"
 chmod +x "$MACOS_DIR/AntigravityQuota"
 
+echo "==> Embedding Sparkle.framework..."
+SPARKLE_FRAMEWORK="$ROOT_DIR/.build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
+if [ ! -d "$SPARKLE_FRAMEWORK" ]; then
+    echo "Error: Sparkle.framework not found at $SPARKLE_FRAMEWORK" >&2
+    exit 1
+fi
+ditto "$SPARKLE_FRAMEWORK" "$FRAMEWORKS_DIR/Sparkle.framework"
+if ! otool -l "$MACOS_DIR/AntigravityQuota" | grep -q "@executable_path/../Frameworks"; then
+    install_name_tool -add_rpath "@executable_path/../Frameworks" "$MACOS_DIR/AntigravityQuota"
+fi
+
 echo "==> Copying AppIcon.icns..."
 if [ -f "$ROOT_DIR/Sources/AntigravityQuota/Resources/AppIcon.icns" ]; then
     cp "$ROOT_DIR/Sources/AntigravityQuota/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
@@ -50,6 +66,16 @@ cat <<EOF > "$CONTENTS_DIR/Info.plist"
 <dict>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>ko</string>
+        <string>zh-Hans</string>
+        <string>ja</string>
+        <string>de</string>
+        <string>fr</string>
+        <string>es</string>
+    </array>
     <key>CFBundleExecutable</key>
     <string>AntigravityQuota</string>
     <key>CFBundleIconFile</key>
@@ -71,7 +97,7 @@ cat <<EOF > "$CONTENTS_DIR/Info.plist"
         <string>MacOSX</string>
     </array>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>${BUILD_NUMBER}</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>LSUIElement</key>
@@ -82,6 +108,12 @@ cat <<EOF > "$CONTENTS_DIR/Info.plist"
     <string>banner</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
+    <key>SUFeedURL</key>
+    <string>https://github.com/badugisoft/antigravity-quota/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>FWFIgJNW92G/aiyMdki97ueIFKY1Ok4hd3E2zSJu7zM=</string>
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
 </dict>
 </plist>
 EOF
@@ -128,7 +160,7 @@ if [ -f "$WIDGET_BIN_PATH" ]; then
         <string>MacOSX</string>
     </array>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>${BUILD_NUMBER}</string>
     <key>LSApplicationCategoryType</key>
     <string>NSExtension</string>
     <key>LSMinimumSystemVersion</key>
@@ -141,40 +173,37 @@ if [ -f "$WIDGET_BIN_PATH" ]; then
 </dict>
 </plist>
 EOF
-    echo "==> Code signing setup..."
-    if [ -z "${SIGN_IDENTITY:-}" ]; then
-        SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)"
-    fi
-
-    if [ -n "$SIGN_IDENTITY" ]; then
-        echo "==> Using signing identity: $SIGN_IDENTITY (Hardened Runtime)"
-        CODESIGN_ARGS=(--force --options runtime --timestamp --sign "$SIGN_IDENTITY")
-    else
-        echo "==> No Developer ID certificate found; using ad-hoc signing (-)"
-        CODESIGN_ARGS=(--force --sign -)
-    fi
-
-    echo "==> Code signing widget extension with sandboxed entitlements..."
-    codesign "${CODESIGN_ARGS[@]}" --entitlements "$ROOT_DIR/scripts/entitlements/widget.entitlements" "$WIDGET_APPEX_DIR"
 fi
 
-if [ -z "${CODESIGN_ARGS+x}" ]; then
-    if [ -z "${SIGN_IDENTITY:-}" ]; then
-        SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)"
-    fi
+echo "==> Code signing setup..."
+if [ -z "${SIGN_IDENTITY:-}" ]; then
+    SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)"
+fi
 
-    if [ -n "$SIGN_IDENTITY" ]; then
-        echo "==> Using signing identity: $SIGN_IDENTITY (Hardened Runtime)"
-        CODESIGN_ARGS=(--force --options runtime --timestamp --sign "$SIGN_IDENTITY")
-    else
-        echo "==> No Developer ID certificate found; using ad-hoc signing (-)"
-        CODESIGN_ARGS=(--force --sign -)
-    fi
+if [ -n "$SIGN_IDENTITY" ]; then
+    echo "==> Using signing identity: $SIGN_IDENTITY (Hardened Runtime)"
+    CODESIGN_ARGS=(--force --options runtime --timestamp --sign "$SIGN_IDENTITY")
+else
+    echo "==> No Developer ID certificate found; using ad-hoc signing (-)"
+    CODESIGN_ARGS=(--force --sign -)
+fi
+
+echo "==> Code signing Sparkle.framework (inside-out)..."
+SPARKLE_DIR="$FRAMEWORKS_DIR/Sparkle.framework"
+codesign "${CODESIGN_ARGS[@]}" "$SPARKLE_DIR/Versions/B/XPCServices/Downloader.xpc"
+codesign "${CODESIGN_ARGS[@]}" "$SPARKLE_DIR/Versions/B/XPCServices/Installer.xpc"
+codesign "${CODESIGN_ARGS[@]}" "$SPARKLE_DIR/Versions/B/Autoupdate"
+codesign "${CODESIGN_ARGS[@]}" "$SPARKLE_DIR/Versions/B/Updater.app"
+codesign "${CODESIGN_ARGS[@]}" "$SPARKLE_DIR"
+
+if [ -d "$PLUGINS_DIR/AntigravityQuotaWidget.appex" ]; then
+    echo "==> Code signing widget extension with sandboxed entitlements..."
+    codesign "${CODESIGN_ARGS[@]}" --entitlements "$ROOT_DIR/scripts/entitlements/widget.entitlements" "$PLUGINS_DIR/AntigravityQuotaWidget.appex"
 fi
 
 echo "==> Code signing main app bundle..."
 codesign "${CODESIGN_ARGS[@]}" --entitlements "$ROOT_DIR/scripts/entitlements/app.entitlements" "$APP_DIR"
-codesign --verify --strict --verbose=2 "$APP_DIR"
+codesign --verify --deep --strict --verbose=2 "$APP_DIR"
 
 echo "==> Done! App bundle created at: $APP_DIR"
 

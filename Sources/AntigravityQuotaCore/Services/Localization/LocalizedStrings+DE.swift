@@ -168,6 +168,16 @@ extension LocalizedStringKey {
             return "Verbindung fehlgeschlagen: \(details)"
         case .sshNotice:
             return "SSH-Schlüssel-Authentifizierung muss eingerichtet sein, um ohne Passwortabfrage verbinden zu können."
+        case .updatesSection:
+            return "Updates"
+        case .versionLabel:
+            return "Version"
+        case .checkForUpdates:
+            return "Nach Updates suchen…"
+        case .automaticallyChecksForUpdates:
+            return "Automatisch nach Updates suchen"
+        case .automaticallyDownloadsUpdates:
+            return "Updates automatisch laden"
         }
     }
 }

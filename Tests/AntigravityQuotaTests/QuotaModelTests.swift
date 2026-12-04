@@ -630,6 +630,40 @@ final class QuotaModelTests: XCTestCase {
             XCTAssertFalse(LocalizedStringKey.remoteSSHInterval.string(for: lang).isEmpty, "Missing remoteSSHInterval for \(lang)")
             XCTAssertFalse(LocalizedStringKey.testConnection.string(for: lang).isEmpty, "Missing testConnection for \(lang)")
             XCTAssertFalse(LocalizedStringKey.sshNotice.string(for: lang).isEmpty, "Missing sshNotice for \(lang)")
+            
+            // Updates Keys
+            XCTAssertFalse(LocalizedStringKey.updatesSection.string(for: lang).isEmpty, "Missing updatesSection for \(lang)")
+            XCTAssertFalse(LocalizedStringKey.versionLabel.string(for: lang).isEmpty, "Missing versionLabel for \(lang)")
+            XCTAssertFalse(LocalizedStringKey.checkForUpdates.string(for: lang).isEmpty, "Missing checkForUpdates for \(lang)")
+            XCTAssertFalse(LocalizedStringKey.automaticallyChecksForUpdates.string(for: lang).isEmpty, "Missing automaticallyChecksForUpdates for \(lang)")
+            XCTAssertFalse(LocalizedStringKey.automaticallyDownloadsUpdates.string(for: lang).isEmpty, "Missing automaticallyDownloadsUpdates for \(lang)")
+        }
+    }
+
+    func testAppleLanguagesSync() {
+        let suiteName = "com.badugisoft.AntigravityQuota.Tests.AppleLanguages"
+        guard let defaults = UserDefaults(suiteName: suiteName) else {
+            XCTFail("Failed to create isolated UserDefaults suite")
+            return
+        }
+        defer {
+            defaults.removePersistentDomain(forName: suiteName)
+        }
+
+        let expectedCodes: [(AppLanguage, String)] = [
+            (.en, "en"),
+            (.ko, "ko"),
+            (.zh, "zh-Hans"),
+            (.ja, "ja"),
+            (.de, "de"),
+            (.fr, "fr"),
+            (.es, "es")
+        ]
+
+        for (lang, code) in expectedCodes {
+            XCTAssertEqual(lang.appleLanguageCode, code)
+            AppLanguage.syncAppleLanguages(for: lang, defaults: defaults)
+            XCTAssertEqual(defaults.stringArray(forKey: "AppleLanguages"), [code])
         }
     }
     

@@ -86,6 +86,37 @@ jobs:
           make release-notes VERSION="$TAG" > "$RUNNER_TEMP/release_notes.md"
           cat "$RUNNER_TEMP/release_notes.md"
 
+      - name: Generate Sparkle appcast
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="$INPUT_VERSION"
+            TAG="v${INPUT_VERSION}"
+          else
+            TAG="$REF_NAME"
+            VERSION="${REF_NAME#v}"
+          fi
+
+          APPCAST_STAGE="$RUNNER_TEMP/appcast-stage"
+          KEY_FILE="$RUNNER_TEMP/sparkle_ed_private_key"
+          rm -rf "$APPCAST_STAGE"
+          mkdir -p "$APPCAST_STAGE"
+          cp "build/Antigravity-Quota-${VERSION}.zip" "$APPCAST_STAGE/"
+          cp "$RUNNER_TEMP/release_notes.md" "$APPCAST_STAGE/Antigravity-Quota-${VERSION}.md"
+          printf '%s' "$SPARKLE_ED_PRIVATE_KEY" > "$KEY_FILE"
+          .build/artifacts/sparkle/Sparkle/bin/generate_appcast \
+            --ed-key-file "$KEY_FILE" \
+            --embed-release-notes \
+            --download-url-prefix "https://github.com/${{ github.repository }}/releases/download/${TAG}/" \
+            "$APPCAST_STAGE"
+          rm -f "$KEY_FILE"
+          cp "$APPCAST_STAGE/appcast.xml" "build/appcast.xml"
+          rm -rf "$APPCAST_STAGE"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -98,6 +129,7 @@ jobs:
           files: |
             build/Antigravity-Quota-*.dmg
             build/Antigravity-Quota-*.zip
+            build/appcast.xml
 
       - name: Update Homebrew Tap
         env:

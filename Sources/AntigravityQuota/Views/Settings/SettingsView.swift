@@ -7,6 +7,11 @@ import AntigravityQuotaCore
 public struct SettingsView: View {
     @ObservedObject public var settings: AppSettings
     @ObservedObject public var localization: LocalizationManager
+    @ObservedObject private var updateManager = UpdateManager.shared
+
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.1"
+    }
     
     @State private var selectedTab: SettingsTab = .general
     @State private var testNotificationSent: Bool = false
@@ -59,7 +64,7 @@ public struct SettingsView: View {
                 }
                 .tag(SettingsTab.notifications)
         }
-        .frame(width: 480, height: 420)
+        .frame(width: 480, height: 490)
         .environment(\.locale, localization.currentLanguage.locale)
         .onAppear {
             availableGroups = Self.loadAvailableGroups()
@@ -128,6 +133,37 @@ public struct SettingsView: View {
                     Text(localization.string(.compactMode)).tag(true)
                 }
                 .pickerStyle(.segmented)
+            }
+
+            Section(localization.string(.updatesSection)) {
+                HStack {
+                    Text("\(localization.string(.versionLabel)) \(appVersion)")
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Button(localization.string(.checkForUpdates)) {
+                        updateManager.checkForUpdates()
+                    }
+                    .disabled(!updateManager.canCheckForUpdates)
+                }
+
+                Toggle(
+                    localization.string(.automaticallyChecksForUpdates),
+                    isOn: Binding(
+                        get: { updateManager.automaticallyChecksForUpdates },
+                        set: { updateManager.automaticallyChecksForUpdates = $0 }
+                    )
+                )
+                .toggleStyle(.switch)
+
+                Toggle(
+                    localization.string(.automaticallyDownloadsUpdates),
+                    isOn: Binding(
+                        get: { updateManager.automaticallyDownloadsUpdates },
+                        set: { updateManager.automaticallyDownloadsUpdates = $0 }
+                    )
+                )
+                .toggleStyle(.switch)
+                .disabled(!updateManager.automaticallyChecksForUpdates)
             }
         }
         .formStyle(.grouped)

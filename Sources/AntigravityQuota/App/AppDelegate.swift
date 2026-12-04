@@ -22,6 +22,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelega
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
         viewModel = QuotaViewModel()
+        _ = UpdateManager.shared
         
         UNUserNotificationCenter.current().delegate = NotificationManager.shared
         NotificationManager.shared.requestAuthorization()
