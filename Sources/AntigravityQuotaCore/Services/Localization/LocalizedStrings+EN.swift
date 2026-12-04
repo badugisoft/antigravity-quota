@@ -9,10 +9,10 @@ extension LocalizedStringKey {
             return "✦ AGY: Waiting"
         case .statusOffline:
             return "Offline"
-        case .statusActive(let s):
-            return "⚡️ \(s)s"
-        case .statusIdle(let m):
-            return "\(m)m"
+        case .statusActive:
+            return "Active"
+        case .statusIdle:
+            return "Idle"
             
         case .tooltipSwitchToCompact:
             return "Switch to Compact Mode"

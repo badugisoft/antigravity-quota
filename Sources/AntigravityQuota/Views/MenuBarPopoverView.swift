@@ -15,27 +15,21 @@ public struct MenuBarPopoverView: View {
         if !viewModel.isServerOnline {
             return localization.string(.statusOffline)
         }
-        if viewModel.isRemoteConnection {
-            return "\(localization.string(.remoteTab)) (\(viewModel.settings.remoteSSHInterval)s)"
-        }
         return viewModel.isAntigravityActive
-            ? localization.string(.statusActive(seconds: 15))
-            : localization.string(.statusIdle(minutes: 1))
+            ? localization.string(.statusActive)
+            : localization.string(.statusIdle)
     }
     
     private var statusBadgeColor: Color {
         if !viewModel.isServerOnline {
             return Color.orange
         }
-        if viewModel.isRemoteConnection {
-            return Color.purple
-        }
         return viewModel.isAntigravityActive ? Color.green : Color.blue
     }
     
     public var body: some View {
         VStack(alignment: .leading, spacing: viewModel.isCompactMode ? 8 : 12) {
-            // Header: Status indicator, Title, Status badge, Language toggle, Compact toggle
+            // Header: Status indicator, Title, Status badge, Compact toggle
             HStack(alignment: .center, spacing: 6) {
                 Circle()
                     .fill(viewModel.isServerOnline ? (viewModel.isRemoteConnection ? Color.purple : Color.green) : Color.orange)
@@ -46,44 +40,20 @@ public struct MenuBarPopoverView: View {
                 
                 Spacer()
                 
-                // Status badge (15s active vs 1m idle vs offline)
-                Text(statusBadgeText)
-                    .font(.system(size: 9, weight: .medium))
-                    .padding(.horizontal, 5)
-                    .padding(.vertical, 2)
-                    .background(statusBadgeColor.opacity(0.15))
-                    .foregroundColor(statusBadgeColor)
-                    .cornerRadius(4)
-                
-                // Language switch dropdown menu
-                Menu {
-                    ForEach(AppLanguage.allCases) { lang in
-                        Button(action: {
-                            withAnimation(.easeInOut(duration: 0.15)) {
-                                localization.currentLanguage = lang
-                            }
-                        }) {
-                            if localization.currentLanguage == lang {
-                                Text("✓ \(lang.displayName)")
-                            } else {
-                                Text("   \(lang.displayName)")
-                            }
-                        }
+                // Status badge (active / idle / offline, with remote icon when connected via SSH)
+                HStack(spacing: 3) {
+                    if viewModel.isServerOnline && viewModel.isRemoteConnection {
+                        Image(systemName: "network")
+                            .font(.system(size: 8.5, weight: .semibold))
                     }
-                } label: {
-                    Text(localization.currentLanguage.shortName)
-                        .font(.system(size: 10, weight: .bold, design: .rounded))
-                        .foregroundColor(.secondary)
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 2)
-                        .background(Color(NSColor.separatorColor).opacity(0.15))
-                        .cornerRadius(4)
-                        .contentShape(Rectangle())
+                    Text(statusBadgeText)
+                        .font(.system(size: 9, weight: .medium))
                 }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-                .focusable(false)
-                .help(localization.string(.tooltipSwitchLanguage))
+                .padding(.horizontal, 5)
+                .padding(.vertical, 2)
+                .background(statusBadgeColor.opacity(0.15))
+                .foregroundColor(statusBadgeColor)
+                .cornerRadius(4)
                 
                 // Compact / Standard mode toggle button
                 Button(action: {

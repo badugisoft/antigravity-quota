@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Unified the Settings window layout across General, Remote, and Notifications tabs using native macOS grouped form style (`.formStyle(.grouped)`), updated window sizing, and synced window title with language changes (`SettingsView`, `SettingsWindowController`).
+- Removed the duplicate language switcher from the menu bar popover header so language selection lives in Settings (`MenuBarPopoverView`).
+- Simplified the popover status badge to show Active / Idle / Offline without polling intervals across all 7 languages, with a network icon indicator when connected via remote SSH (`MenuBarPopoverView`, `LocalizationManager`, `LocalizedStrings+*`).
+
 ## [1.4.1] - 2026-11-23
 
 ### Fixed

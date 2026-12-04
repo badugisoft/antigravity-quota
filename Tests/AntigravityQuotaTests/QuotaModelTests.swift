@@ -129,6 +129,8 @@ final class QuotaModelTests: XCTestCase {
             XCTAssertFalse(manager.string(.refresh).isEmpty)
             XCTAssertFalse(manager.string(.quit).isEmpty)
             XCTAssertFalse(manager.string(.statusOffline).isEmpty)
+            XCTAssertFalse(manager.string(.statusActive).isEmpty)
+            XCTAssertFalse(manager.string(.statusIdle).isEmpty)
             XCTAssertFalse(manager.string(.quotaUnused).isEmpty)
             XCTAssertFalse(manager.string(.lastUpdated(time: "12:00")).isEmpty)
         }

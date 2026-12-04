@@ -109,8 +109,8 @@ public enum LocalizedStringKey {
     // Menu Bar & Status
     case menuBarWaiting
     case statusOffline
-    case statusActive(seconds: Int)
-    case statusIdle(minutes: Int)
+    case statusActive
+    case statusIdle
     
     // Header & Tooltips
     case tooltipSwitchToCompact

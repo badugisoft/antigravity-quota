@@ -1,5 +1,6 @@
 import Cocoa
 import SwiftUI
+import Combine
 import AntigravityQuotaCore
 
 /// Manages the lifecycle of the Preferences / Settings window.
@@ -7,9 +8,11 @@ import AntigravityQuotaCore
 public final class SettingsWindowController: NSWindowController {
     public static let shared = SettingsWindowController()
     
+    private var cancellables = Set<AnyCancellable>()
+    
     private init() {
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 540, height: 460),
+            contentRect: NSRect(x: 0, y: 0, width: 480, height: 420),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
@@ -20,6 +23,13 @@ public final class SettingsWindowController: NSWindowController {
         window.contentViewController = NSHostingController(rootView: SettingsView())
         
         super.init(window: window)
+        
+        LocalizationManager.shared.$currentLanguage
+            .receive(on: RunLoop.main)
+            .sink { [weak self] language in
+                self?.window?.title = LocalizedStringKey.settings.string(for: language)
+            }
+            .store(in: &cancellables)
     }
     
     required init?(coder: NSCoder) {
