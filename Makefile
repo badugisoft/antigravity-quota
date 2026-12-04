@@ -19,7 +19,7 @@ package:
 	./scripts/package_release.sh "$(VERSION)"
 
 release-notes:
-	./scripts/generate_release_notes.sh "$(VERSION)"
+	@./scripts/generate_release_notes.sh "$(VERSION)"
 
 clean:
 	rm -rf build
