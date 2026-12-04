@@ -10,7 +10,7 @@ public struct SettingsView: View {
     @ObservedObject private var updateManager = UpdateManager.shared
 
     private var appVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.1"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.5.0"
     }
     
     @State private var selectedTab: SettingsTab = .general

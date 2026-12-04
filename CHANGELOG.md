@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-05
+
 ### Added
 - Automatic in-app updates powered by **Sparkle 2** (`UpdateManager`), with **Check for Updates…** and toggles for automatic update checks and downloads in Settings (`SettingsView`) across all 7 languages.
 - Synchronized macOS `AppleLanguages` and `CFBundleLocalizations` with the app's selected language so Sparkle's update UI follows the chosen app language (`LocalizationManager`, `main.swift`, `scripts/build_app.sh`).
@@ -103,7 +105,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multi-language support for 7 languages (`EN`, `KO`, `ZH`, `JA`, `DE`, `FR`, `ES`).
 - Automated GitHub Actions release workflow with `.dmg` and `.zip` packaging.
 
-[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/badugisoft/antigravity-quota/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.3.0...v1.3.1
