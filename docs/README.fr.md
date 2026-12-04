@@ -64,6 +64,22 @@
   <em>Widgets macOS : Petit 1x1 (gauche) &nbsp;|&nbsp; Moyen 1x2 (droite)</em>
 </p>
 
+<p align="center">
+  <img src="../assets/settings_general.png" alt="Réglages — Général" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_remote.png" alt="Réglages — À distance" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_notifications.png" alt="Réglages — Notifications" width="260" />
+  <br>
+  <em>Fenêtre des réglages : Général (gauche) &nbsp;|&nbsp; À distance (centre) &nbsp;|&nbsp; Notifications (droite)</em>
+</p>
+
+<p align="center">
+  <img src="../assets/notification_banner.png" alt="Bannière de notification de rechargement du quota" width="360" />
+  <br>
+  <em>Bannière de notification macOS de rechargement du quota</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >

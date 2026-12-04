@@ -64,6 +64,22 @@
   <em>macOS 위젯: 작은 크기 1x1 (왼쪽) &nbsp;|&nbsp; 중간 크기 1x2 (오른쪽)</em>
 </p>
 
+<p align="center">
+  <img src="../assets/settings_general.png" alt="설정 — 일반" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_remote.png" alt="설정 — 원격" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_notifications.png" alt="설정 — 알림" width="260" />
+  <br>
+  <em>설정 창: 일반 (왼쪽) &nbsp;|&nbsp; 원격 (가운데) &nbsp;|&nbsp; 알림 (오른쪽)</em>
+</p>
+
+<p align="center">
+  <img src="../assets/notification_banner.png" alt="쿼터 충전 알림 배너" width="360" />
+  <br>
+  <em>macOS 쿼터 충전 알림 배너</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >

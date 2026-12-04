@@ -400,6 +400,32 @@ code {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
+.showcase-card-wide {
+  grid-column: 1 / -1;
+}
+
+.showcase-media.triple {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: end;
+  gap: 1.25rem;
+}
+
+.showcase-media.triple img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.showcase-media.notification img {
+  width: 100%;
+  max-width: 368px;
+  height: auto;
+  border-radius: 16px;
+}
+
 .showcase-media figcaption {
   margin-top: 0.55rem;
   font-size: 0.82rem;

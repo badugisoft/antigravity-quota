@@ -64,6 +64,22 @@
   <em>macOS Widgets: Small 1x1 (Left) &nbsp;|&nbsp; Medium 1x2 (Right)</em>
 </p>
 
+<p align="center">
+  <img src="assets/settings_general.png" alt="Settings — General" width="260" />
+  &nbsp;&nbsp;
+  <img src="assets/settings_remote.png" alt="Settings — Remote" width="260" />
+  &nbsp;&nbsp;
+  <img src="assets/settings_notifications.png" alt="Settings — Notifications" width="260" />
+  <br>
+  <em>Settings Window: General (Left) &nbsp;|&nbsp; Remote (Center) &nbsp;|&nbsp; Notifications (Right)</em>
+</p>
+
+<p align="center">
+  <img src="assets/notification_banner.png" alt="Quota Refill Notification Banner" width="360" />
+  <br>
+  <em>macOS Quota Refill Notification Banner</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >

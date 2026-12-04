@@ -64,6 +64,22 @@
   <em>Widgets de macOS: Pequeño 1x1 (izquierda) &nbsp;|&nbsp; Mediano 1x2 (derecha)</em>
 </p>
 
+<p align="center">
+  <img src="../assets/settings_general.png" alt="Ajustes — General" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_remote.png" alt="Ajustes — Remoto" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_notifications.png" alt="Ajustes — Notificaciones" width="260" />
+  <br>
+  <em>Ventana de ajustes: General (izquierda) &nbsp;|&nbsp; Remoto (centro) &nbsp;|&nbsp; Notificaciones (derecha)</em>
+</p>
+
+<p align="center">
+  <img src="../assets/notification_banner.png" alt="Banner de notificación de recarga de cuota" width="360" />
+  <br>
+  <em>Banner de notificación de recarga de cuota en macOS</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >

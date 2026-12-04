@@ -64,6 +64,22 @@
   <em>macOS ウィジェット：小 1x1（左）&nbsp;|&nbsp; 中 1x2（右）</em>
 </p>
 
+<p align="center">
+  <img src="../assets/settings_general.png" alt="設定 — 一般" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_remote.png" alt="設定 — リモート" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_notifications.png" alt="設定 — 通知" width="260" />
+  <br>
+  <em>設定ウィンドウ：一般（左）&nbsp;|&nbsp; リモート（中央）&nbsp;|&nbsp; 通知（右）</em>
+</p>
+
+<p align="center">
+  <img src="../assets/notification_banner.png" alt="クォータ回復通知バナー" width="360" />
+  <br>
+  <em>macOS クォータ回復通知バナー</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >

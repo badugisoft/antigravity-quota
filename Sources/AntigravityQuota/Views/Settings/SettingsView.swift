@@ -10,13 +10,18 @@ public struct SettingsView: View {
     @ObservedObject private var updateManager = UpdateManager.shared
 
     private var appVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.5.0"
+        overrideAppVersion ?? (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.5.0")
     }
     
-    @State private var selectedTab: SettingsTab = .general
+    private let fixedAvailableGroups: [QuotaGroup]?
+    private let overridePermissionStatus: UNAuthorizationStatus?
+    private let overrideCanCheckForUpdates: Bool?
+    private let overrideAppVersion: String?
+
+    @State private var selectedTab: SettingsTab
     @State private var testNotificationSent: Bool = false
-    @State private var permissionStatus: UNAuthorizationStatus = .notDetermined
-    @State private var availableGroups: [QuotaGroup] = SettingsView.loadAvailableGroups()
+    @State private var permissionStatus: UNAuthorizationStatus
+    @State private var availableGroups: [QuotaGroup]
     
     private static func loadAvailableGroups() -> [QuotaGroup] {
         let saved = QuotaDataStore.shared.loadLatestSnapshot().groups
@@ -36,12 +41,31 @@ public struct SettingsView: View {
     }
     
     @State private var isTestingConnection: Bool = false
-    @State private var connectionTestResult: String? = nil
-    @State private var connectionTestSuccess: Bool? = nil
+    @State private var connectionTestResult: String?
+    @State private var connectionTestSuccess: Bool?
     
-    public init(settings: AppSettings = .shared, localization: LocalizationManager? = nil) {
+    public init(
+        settings: AppSettings = .shared,
+        localization: LocalizationManager? = nil,
+        initialTab: SettingsTab = .general,
+        initialAvailableGroups: [QuotaGroup]? = nil,
+        overridePermissionStatus: UNAuthorizationStatus? = nil,
+        overrideCanCheckForUpdates: Bool? = nil,
+        overrideAppVersion: String? = nil,
+        initialConnectionTestResult: String? = nil,
+        initialConnectionTestSuccess: Bool? = nil
+    ) {
         self.settings = settings
         self.localization = localization ?? LocalizationManager.shared
+        self.fixedAvailableGroups = initialAvailableGroups
+        self.overridePermissionStatus = overridePermissionStatus
+        self.overrideCanCheckForUpdates = overrideCanCheckForUpdates
+        self.overrideAppVersion = overrideAppVersion
+        self._selectedTab = State(initialValue: initialTab)
+        self._permissionStatus = State(initialValue: overridePermissionStatus ?? .notDetermined)
+        self._availableGroups = State(initialValue: initialAvailableGroups ?? Self.loadAvailableGroups())
+        self._connectionTestResult = State(initialValue: initialConnectionTestResult)
+        self._connectionTestSuccess = State(initialValue: initialConnectionTestSuccess)
     }
     
     public var body: some View {
@@ -67,16 +91,24 @@ public struct SettingsView: View {
         .frame(width: 480, height: 490)
         .environment(\.locale, localization.currentLanguage.locale)
         .onAppear {
-            availableGroups = Self.loadAvailableGroups()
+            if fixedAvailableGroups == nil {
+                availableGroups = Self.loadAvailableGroups()
+            }
             refreshPermissionStatus()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            availableGroups = Self.loadAvailableGroups()
+            if fixedAvailableGroups == nil {
+                availableGroups = Self.loadAvailableGroups()
+            }
             refreshPermissionStatus()
         }
     }
     
     private func refreshPermissionStatus() {
+        if let overridePermissionStatus {
+            self.permissionStatus = overridePermissionStatus
+            return
+        }
         NotificationManager.shared.getAuthorizationStatus { status in
             self.permissionStatus = status
         }
@@ -143,7 +175,7 @@ public struct SettingsView: View {
                     Button(localization.string(.checkForUpdates)) {
                         updateManager.checkForUpdates()
                     }
-                    .disabled(!updateManager.canCheckForUpdates)
+                    .disabled(!(overrideCanCheckForUpdates ?? updateManager.canCheckForUpdates))
                 }
 
                 Toggle(

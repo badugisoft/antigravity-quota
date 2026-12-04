@@ -21,7 +21,7 @@ public final class AppSettings: ObservableObject {
         static let remoteSSHInterval = "remoteSSHInterval"
     }
     
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     
     // MARK: - Published Properties
     
@@ -78,7 +78,8 @@ public final class AppSettings: ObservableObject {
         didSet { defaults.set(remoteSSHInterval, forKey: Keys.remoteSSHInterval) }
     }
     
-    public init() {
+    public init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         // Default menuBarGaugeBucketId is "gemini-5h", migrating legacy menuBarGaugeSource if present
         if let savedBucketId = defaults.string(forKey: Keys.menuBarGaugeBucketId), !savedBucketId.isEmpty {
             self.menuBarGaugeBucketId = savedBucketId
@@ -125,7 +126,9 @@ public final class AppSettings: ObservableObject {
         self.remoteSSHInterval = savedInterval > 0 ? savedInterval : 60
         
         // Sync launch at login status from system if available
-        syncLaunchAtLoginStatus()
+        if defaults === UserDefaults.standard {
+            syncLaunchAtLoginStatus()
+        }
     }
     
     public static func migrateLegacyGaugeSource(_ legacyRawValue: String) -> String {

@@ -64,6 +64,22 @@
   <em>macOS Widgets: Klein 1x1 (links) &nbsp;|&nbsp; Mittel 1x2 (rechts)</em>
 </p>
 
+<p align="center">
+  <img src="../assets/settings_general.png" alt="Einstellungen — Allgemein" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_remote.png" alt="Einstellungen — Remote" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_notifications.png" alt="Einstellungen — Mitteilungen" width="260" />
+  <br>
+  <em>Einstellungsfenster: Allgemein (links) &nbsp;|&nbsp; Remote (Mitte) &nbsp;|&nbsp; Mitteilungen (rechts)</em>
+</p>
+
+<p align="center">
+  <img src="../assets/notification_banner.png" alt="Kontingent-Auffüllungs-Benachrichtigung" width="360" />
+  <br>
+  <em>macOS Mitteilungsbanner bei Kontingent-Auffüllung</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >

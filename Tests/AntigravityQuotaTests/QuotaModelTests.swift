@@ -1,5 +1,6 @@
 import XCTest
 import SwiftUI
+import UserNotifications
 @testable import AntigravityQuota
 @testable import AntigravityQuotaCore
 
@@ -492,6 +493,153 @@ final class QuotaModelTests: XCTestCase {
             size: NSSize(width: 325, height: 155),
             filename: "widget_medium.png"
         )
+        
+        // 4. Render Settings Window Tabs (General, Remote, Notifications)
+        let screenshotSuiteName = "com.badugisoft.AntigravityQuota.ScreenshotSettings"
+        let screenshotDefaults = UserDefaults(suiteName: screenshotSuiteName) ?? .standard
+        screenshotDefaults.removePersistentDomain(forName: screenshotSuiteName)
+        defer {
+            screenshotDefaults.removePersistentDomain(forName: screenshotSuiteName)
+        }
+        
+        let screenshotSettings = AppSettings(defaults: screenshotDefaults)
+        screenshotSettings.launchAtLogin = true
+        screenshotSettings.showMenuBarText = true
+        screenshotSettings.menuBarGaugeBucketId = "gemini-5h"
+        screenshotSettings.isCompactMode = false
+        screenshotSettings.enableRemoteSSH = true
+        screenshotSettings.remoteSSHHost = "dev@mac-studio.local"
+        screenshotSettings.remoteSSHInterval = 60
+        screenshotSettings.notifyQuotaRefilled = true
+        screenshotSettings.notifyFiveHourReset = true
+        screenshotSettings.notifyWeeklyReset = true
+        
+        func captureSettingsTab(
+            tab: SettingsView.SettingsTab,
+            filename: String,
+            connectionTestResult: String? = nil,
+            connectionTestSuccess: Bool? = nil
+        ) throws {
+            let win = NSWindow(
+                contentRect: NSRect(x: 120, y: 120, width: 480, height: 490),
+                styleMask: [.titled, .closable],
+                backing: .buffered,
+                defer: false
+            )
+            win.title = LocalizedStringKey.settings.string(for: .en)
+            win.appearance = NSAppearance(named: .darkAqua)
+            let settingsView = SettingsView(
+                settings: screenshotSettings,
+                localization: vm.localization,
+                initialTab: tab,
+                initialAvailableGroups: mockGroups,
+                overridePermissionStatus: .authorized,
+                overrideCanCheckForUpdates: true,
+                overrideAppVersion: "1.5.0",
+                initialConnectionTestResult: connectionTestResult,
+                initialConnectionTestSuccess: connectionTestSuccess
+            )
+            win.contentViewController = NSHostingController(rootView: settingsView)
+            win.orderFront(nil)
+            win.makeKeyAndOrderFront(nil)
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.35))
+            
+            let winID = CGWindowID(win.windowNumber)
+            if let cgImage = CGWindowListCreateImage(.null, .optionIncludingWindow, winID, [.bestResolution]) {
+                let rep = NSBitmapImageRep(cgImage: cgImage)
+                if let data = rep.representation(using: .png, properties: [:]) {
+                    try data.write(to: assetsDir.appendingPathComponent(filename))
+                    print(">>> Saved \(filename), size: \(cgImage.width)x\(cgImage.height)")
+                }
+            }
+            win.orderOut(nil)
+        }
+        
+        try captureSettingsTab(tab: .general, filename: "settings_general.png")
+        try captureSettingsTab(
+            tab: .remote,
+            filename: "settings_remote.png",
+            connectionTestResult: LocalizedStringKey.testConnectionSuccess.string(for: .en) + " (3 groups)",
+            connectionTestSuccess: true
+        )
+        try captureSettingsTab(tab: .notifications, filename: "settings_notifications.png")
+        
+        // 5. Render macOS Dark Mode Notification Banner
+        func captureNotificationBanner(filename: String) throws {
+            let appIconURL = assetsDir.appendingPathComponent("app_icon.png")
+            let appIconImage = NSImage(contentsOf: appIconURL)
+            
+            let bannerCard = HStack(alignment: .center, spacing: 12) {
+                if let appIconImage {
+                    Image(nsImage: appIconImage)
+                        .resizable()
+                        .interpolation(.high)
+                        .frame(width: 38, height: 38)
+                        .clipShape(RoundedRectangle(cornerRadius: 8.5, style: .continuous))
+                }
+                
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(LocalizedStringKey.notificationTitleRefilled.string(for: .en))
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundColor(.white)
+                            .lineLimit(1)
+                        Spacer(minLength: 4)
+                        Text("now")
+                            .font(.system(size: 11, weight: .regular))
+                            .foregroundColor(.white.opacity(0.55))
+                    }
+                    
+                    Text(LocalizedStringKey.notificationBodyRefilled(model: "Gemini Models", window: "5-Hour").string(for: .en))
+                        .font(.system(size: 12.5, weight: .regular))
+                        .foregroundColor(.white.opacity(0.9))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(width: 344, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color(nsColor: NSColor(calibratedRed: 0.18, green: 0.18, blue: 0.20, alpha: 0.96)))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(Color.white.opacity(0.14), lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(0.35), radius: 8, x: 0, y: 4)
+            .padding(12)
+            .environment(\.colorScheme, .dark)
+            
+            let controller = NSHostingController(rootView: bannerCard)
+            let fittingSize = controller.sizeThatFits(in: NSSize(width: 368, height: 300))
+            
+            let win = NSWindow(
+                contentRect: NSRect(x: 120, y: 120, width: fittingSize.width, height: fittingSize.height),
+                styleMask: [.borderless],
+                backing: .buffered,
+                defer: false
+            )
+            win.isOpaque = false
+            win.backgroundColor = .clear
+            win.appearance = NSAppearance(named: .darkAqua)
+            win.contentViewController = controller
+            win.orderFront(nil)
+            win.makeKeyAndOrderFront(nil)
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.35))
+            
+            let winID = CGWindowID(win.windowNumber)
+            if let cgImage = CGWindowListCreateImage(.null, .optionIncludingWindow, winID, [.bestResolution]) {
+                let rep = NSBitmapImageRep(cgImage: cgImage)
+                if let data = rep.representation(using: .png, properties: [:]) {
+                    try data.write(to: assetsDir.appendingPathComponent(filename))
+                    print(">>> Saved \(filename), size: \(cgImage.width)x\(cgImage.height)")
+                }
+            }
+            win.orderOut(nil)
+        }
+        
+        try captureNotificationBanner(filename: "notification_banner.png")
         
         topBarWindow.orderOut(nil)
     }

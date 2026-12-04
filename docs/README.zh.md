@@ -64,6 +64,22 @@
   <em>macOS 小组件：小号 1x1（左）&nbsp;|&nbsp; 中号 1x2（右）</em>
 </p>
 
+<p align="center">
+  <img src="../assets/settings_general.png" alt="设置 — 通用" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_remote.png" alt="设置 — 远程" width="260" />
+  &nbsp;&nbsp;
+  <img src="../assets/settings_notifications.png" alt="设置 — 通知" width="260" />
+  <br>
+  <em>设置窗口：通用（左）&nbsp;|&nbsp; 远程（中）&nbsp;|&nbsp; 通知（右）</em>
+</p>
+
+<p align="center">
+  <img src="../assets/notification_banner.png" alt="配额恢复通知横幅" width="360" />
+  <br>
+  <em>macOS 配额恢复通知横幅</em>
+</p>
+
 > [!NOTE]
 > **🤖 100% Built with Google Antigravity**
 >
