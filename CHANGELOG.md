@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Automatically refresh the WidgetKit extension once on the first launch after an app update (`CFBundleVersion` change) by terminating stale `AntigravityQuotaWidgetExtension` processes, re-registering the app bundle and `.appex`, and reloading timelines (`WidgetExtensionRefresher`, `AppDelegate`).
+
 ## [1.5.0] - 2026-12-05
 
 ### Added

@@ -18,6 +18,8 @@ Detailed implementation notes and macOS-specific constraints for maintainers and
   4. `make package` (`scripts/package_release.sh`) notarizes and staples both the `.app` (for `.zip`) and `.dmg` when `APPLE_ID`, `APPLE_TEAM_ID`, and `APPLE_APP_PASSWORD` are provided.
 - **Linker Entry Point for SwiftPM**:
   - `Package.swift` must keep `.unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain"])` for `AntigravityQuotaWidgetExtension`.
+- **Post-Update Widget Extension Refresh**:
+  - `WidgetExtensionRefresher` checks `CFBundleVersion` against `UserDefaults` (`lastLaunchedBundleVersion`) on launch and, once after an update, terminates stale `AntigravityQuotaWidgetExtension` processes (`pkill -x`), re-registers the `.app` (`lsregister -f -R`) and `.appex` (`pluginkit -a`), and calls `WidgetCenter.shared.reloadAllTimelines()`.
 
 ## C. Widget UI & Visual Style
 - Always use `containerBackground(.regularMaterial, for: .widget)` (avoid `Color.clear` or opaque `windowBackgroundColor`).
