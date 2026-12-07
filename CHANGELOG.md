@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-07
+
 ### Fixed
 - Automatically refresh the WidgetKit extension once on the first launch after an app update (`CFBundleVersion` change) by terminating stale `AntigravityQuotaWidgetExtension` processes, re-registering the app bundle and `.appex`, and reloading timelines (`WidgetExtensionRefresher`, `AppDelegate`).
 
@@ -108,7 +110,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multi-language support for 7 languages (`EN`, `KO`, `ZH`, `JA`, `DE`, `FR`, `ES`).
 - Automated GitHub Actions release workflow with `.dmg` and `.zip` packaging.
 
-[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/badugisoft/antigravity-quota/compare/v1.3.1...v1.4.0

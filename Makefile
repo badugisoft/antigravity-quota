@@ -1,4 +1,4 @@
-VERSION ?= 1.5.0
+VERSION ?= 1.5.1
 
 .DEFAULT_GOAL := build
 .PHONY: build bundle test screenshots package release-notes clean
