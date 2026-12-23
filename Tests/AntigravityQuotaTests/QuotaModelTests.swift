@@ -759,9 +759,6 @@ final class QuotaModelTests: XCTestCase {
             let gaugeTarget = LocalizedStringKey.menuBarGaugeSource.string(for: lang)
             XCTAssertFalse(gaugeTarget.isEmpty, "Missing menuBarGaugeSource translation for \(lang)")
             
-            let g5h = LocalizedStringKey.gaugeGemini5h.string(for: lang)
-            XCTAssertFalse(g5h.isEmpty, "Missing gaugeGemini5h translation for \(lang)")
-            
             let launch = LocalizedStringKey.launchAtLogin.string(for: lang)
             XCTAssertFalse(launch.isEmpty, "Missing launchAtLogin translation for \(lang)")
             

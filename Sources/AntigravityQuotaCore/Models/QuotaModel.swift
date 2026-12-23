@@ -187,13 +187,7 @@ public struct QuotaBucket: Codable, Identifiable {
     /// Reset timestamp parsed from ISO 8601 string.
     public var parsedResetDate: Date? {
         guard let resetTime else { return nil }
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = formatter.date(from: resetTime) {
-            return date
-        }
-        formatter.formatOptions = [.withInternetDateTime]
-        return formatter.date(from: resetTime)
+        return ResetDateParser.parse(resetTime)
     }
     
     /// Time remaining until reset in seconds. Returns 0 if quota is already 100% full.
@@ -248,5 +242,25 @@ public struct QuotaBucket: Codable, Identifiable {
             remainingFraction: 1.0,
             resetTime: nil
         )
+    }
+}
+
+private enum ResetDateParser {
+    private static let lock = NSLock()
+    private static let fractionalFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+    private static let standardFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter
+    }()
+    
+    static func parse(_ string: String) -> Date? {
+        lock.lock()
+        defer { lock.unlock() }
+        return fractionalFormatter.date(from: string) ?? standardFormatter.date(from: string)
     }
 }

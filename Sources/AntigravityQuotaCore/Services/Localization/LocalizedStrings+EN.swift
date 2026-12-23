@@ -18,8 +18,6 @@ extension LocalizedStringKey {
             return "Switch to Compact Mode"
         case .tooltipSwitchToStandard:
             return "Switch to Standard Mode"
-        case .tooltipSwitchLanguage:
-            return "Switch Language (Current: English)"
             
         case .loadingQuota:
             return "Loading quota details..."
@@ -90,14 +88,6 @@ extension LocalizedStringKey {
             return "Icon Only"
         case .menuBarGaugeSource:
             return "Gauge Target Quota"
-        case .gaugeGemini5h:
-            return "Gemini (5-Hour)"
-        case .gaugeGeminiWeekly:
-            return "Gemini (Weekly)"
-        case .gaugeClaude5h:
-            return "Claude / GPT (5-Hour)"
-        case .gaugeClaudeWeekly:
-            return "Claude / GPT (Weekly)"
         case .popoverStyle:
             return "Popover Style"
         case .standardMode:
@@ -113,10 +103,6 @@ extension LocalizedStringKey {
             return "5-Hour Quota Reset Alert"
         case .notifyWeekly:
             return "Weekly Quota Reset Alert"
-        case .timeSensitiveAlert:
-            return "Time-Sensitive Alert (Breaks through Focus)"
-        case .timeSensitiveDescription:
-            return "Deliver immediate notification banners even during Do Not Disturb or Focus modes."
         case .sendTestNotification:
             return "Send Test Notification"
         case .notificationTitleRefilled:
@@ -125,8 +111,6 @@ extension LocalizedStringKey {
             return "\(model) \(window) quota has been refilled to 100%. You can resume working!"
         case .notificationTestBody:
             return "Test notification received successfully. You will be alerted when quotas refill."
-        case .notificationPermissionDenied:
-            return "Please enable notifications for Antigravity Quota in macOS System Settings > Notifications."
         case .notificationPermissionRequired:
             return "Notification Permission Required"
         case .notificationPermissionDescription:
@@ -135,8 +119,6 @@ extension LocalizedStringKey {
             return "Open macOS System Settings"
         case .requestPermission:
             return "Allow Notifications"
-        case .notificationPermissionGranted:
-            return "macOS notifications are enabled and active."
             
         case .remoteTab:
             return "Remote"

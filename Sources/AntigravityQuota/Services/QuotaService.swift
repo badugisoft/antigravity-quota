@@ -26,9 +26,28 @@ public enum QuotaServiceError: LocalizedError {
     }
 }
 
+/// Result of fetching a quota summary, including whether it came from a remote SSH host.
+public struct QuotaFetchResult {
+    public let data: QuotaResponseData
+    public let isRemote: Bool
+    
+    public init(data: QuotaResponseData, isRemote: Bool) {
+        self.data = data
+        self.isRemote = isRemote
+    }
+}
+
 /// Protocol defining quota summary fetching capabilities.
 public protocol QuotaServiceProtocol {
     func fetchQuotaSummary() async throws -> QuotaResponseData
+    func fetchQuotaSummaryWithSource() async throws -> QuotaFetchResult
+}
+
+public extension QuotaServiceProtocol {
+    func fetchQuotaSummaryWithSource() async throws -> QuotaFetchResult {
+        let data = try await fetchQuotaSummary()
+        return QuotaFetchResult(data: data, isRemote: false)
+    }
 }
 
 /// Service responsible for executing Connect RPC requests to the local language_server.
@@ -36,22 +55,41 @@ public final class QuotaService: QuotaServiceProtocol {
     public static let shared = QuotaService()
     
     private let discovery: LanguageServerDiscovery
+    let session: URLSession
     
     public init(discovery: LanguageServerDiscovery = .shared) {
         self.discovery = discovery
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 3.0
+        config.urlCache = nil
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.httpCookieStorage = nil
+        config.urlCredentialStorage = nil
+        self.session = URLSession(configuration: config, delegate: SelfSignedDelegate(), delegateQueue: nil)
+    }
+    
+    deinit {
+        session.invalidateAndCancel()
     }
     
     /// Fetches the live quota summary from the discovered local language_server, or falls back to remote SSH if enabled.
     public func fetchQuotaSummary() async throws -> QuotaResponseData {
+        try await fetchQuotaSummaryWithSource().data
+    }
+    
+    /// Fetches the live quota summary along with whether it was retrieved from a remote SSH host.
+    public func fetchQuotaSummaryWithSource() async throws -> QuotaFetchResult {
         if let endpoint = await discovery.discoverEndpoint() {
-            return try await fetchLocalQuota(endpoint: endpoint)
+            let data = try await fetchLocalQuota(endpoint: endpoint)
+            return QuotaFetchResult(data: data, isRemote: false)
         }
         
         // Remote SSH Fallback
         let settings = AppSettings.shared
         let host = settings.remoteSSHHost.trimmingCharacters(in: .whitespacesAndNewlines)
         if settings.enableRemoteSSH && !host.isEmpty {
-            return try await RemoteSSHQuotaService.shared.fetchQuotaSummary(host: host)
+            let data = try await RemoteSSHQuotaService.shared.fetchQuotaSummary(host: host)
+            return QuotaFetchResult(data: data, isRemote: true)
         }
         
         throw QuotaServiceError.serverNotFound
@@ -68,10 +106,6 @@ public final class QuotaService: QuotaServiceProtocol {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue(endpoint.csrfToken, forHTTPHeaderField: "x-codeium-csrf-token")
         request.httpBody = "{}".data(using: .utf8)
-        
-        let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 3.0
-        let session = URLSession(configuration: config, delegate: SelfSignedDelegate(), delegateQueue: nil)
         
         let (data, response): (Data, URLResponse)
         do {
@@ -96,22 +130,6 @@ public final class QuotaService: QuotaServiceProtocol {
             return responseData
         } catch {
             throw QuotaServiceError.decodingError(error)
-        }
-    }
-}
-
-/// URLSession delegate allowing local self-signed certificates.
-private final class SelfSignedDelegate: NSObject, URLSessionDelegate {
-    func urlSession(
-        _ session: URLSession,
-        didReceive challenge: URLAuthenticationChallenge,
-        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
-    ) {
-        if challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
-           let trust = challenge.protectionSpace.serverTrust {
-            completionHandler(.useCredential, URLCredential(trust: trust))
-        } else {
-            completionHandler(.performDefaultHandling, nil)
         }
     }
 }

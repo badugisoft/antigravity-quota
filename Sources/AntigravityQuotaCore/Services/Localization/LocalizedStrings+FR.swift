@@ -18,8 +18,6 @@ extension LocalizedStringKey {
             return "Passer en mode compact"
         case .tooltipSwitchToStandard:
             return "Passer en mode standard"
-        case .tooltipSwitchLanguage:
-            return "Changer de langue"
             
         case .loadingQuota:
             return "Chargement des quotas..."
@@ -90,14 +88,6 @@ extension LocalizedStringKey {
             return "Icône seule"
         case .menuBarGaugeSource:
             return "Cible de la jauge circulaire"
-        case .gaugeGemini5h:
-            return "Gemini (5 heures)"
-        case .gaugeGeminiWeekly:
-            return "Gemini (Hebdomadaire)"
-        case .gaugeClaude5h:
-            return "Claude / GPT (5 heures)"
-        case .gaugeClaudeWeekly:
-            return "Claude / GPT (Hebdomadaire)"
         case .popoverStyle:
             return "Style du popover"
         case .standardMode:
@@ -113,10 +103,6 @@ extension LocalizedStringKey {
             return "Alerte de réinitialisation du quota 5h"
         case .notifyWeekly:
             return "Alerte de réinitialisation du quota hebdomadaire"
-        case .timeSensitiveAlert:
-            return "Notification urgente (outrepasser le mode Concentration)"
-        case .timeSensitiveDescription:
-            return "Afficher immédiatement les bannières même en mode Ne pas déranger ou Concentration."
         case .sendTestNotification:
             return "Envoyer une notification test"
         case .notificationTitleRefilled:
@@ -125,8 +111,6 @@ extension LocalizedStringKey {
             return "Le quota \(window) pour \(model) a été rechargé à 100%. Vous pouvez reprendre votre travail !"
         case .notificationTestBody:
             return "Notification test reçue avec succès. Vous serez averti lors des réinitialisations de quota."
-        case .notificationPermissionDenied:
-            return "Veuillez autoriser les notifications pour Antigravity Quota dans Réglages Système > Notifications."
         case .notificationPermissionRequired:
             return "Autorisation de notification requise"
         case .notificationPermissionDescription:
@@ -135,8 +119,6 @@ extension LocalizedStringKey {
             return "Ouvrir les Réglages Système"
         case .requestPermission:
             return "Autoriser les notifications"
-        case .notificationPermissionGranted:
-            return "Les notifications système macOS sont activées."
             
         case .remoteTab:
             return "Distant"

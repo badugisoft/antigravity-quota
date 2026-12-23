@@ -18,8 +18,6 @@ extension LocalizedStringKey {
             return "コンパクトモードに切り替え"
         case .tooltipSwitchToStandard:
             return "標準モードに切り替え"
-        case .tooltipSwitchLanguage:
-            return "言語を切り替え"
             
         case .loadingQuota:
             return "利用枠の情報を読み込み中..."
@@ -90,14 +88,6 @@ extension LocalizedStringKey {
             return "アイコンのみ"
         case .menuBarGaugeSource:
             return "円形ゲージ表示対象"
-        case .gaugeGemini5h:
-            return "Gemini (5時間)"
-        case .gaugeGeminiWeekly:
-            return "Gemini (週間)"
-        case .gaugeClaude5h:
-            return "Claude / GPT (5時間)"
-        case .gaugeClaudeWeekly:
-            return "Claude / GPT (週間)"
         case .popoverStyle:
             return "ポップオーバースタイル"
         case .standardMode:
@@ -113,10 +103,6 @@ extension LocalizedStringKey {
             return "5時間クォータリセット通知"
         case .notifyWeekly:
             return "週間クォータリセット通知"
-        case .timeSensitiveAlert:
-            return "即時通知 (集中モード貫通)"
-        case .timeSensitiveDescription:
-            return "おやすみモードや集中モード中でもバナー通知を即座に表示します。"
         case .sendTestNotification:
             return "テスト通知を送信"
         case .notificationTitleRefilled:
@@ -125,8 +111,6 @@ extension LocalizedStringKey {
             return "\(model) の \(window) クォータが 100% 回復しました。作業を再開できます！"
         case .notificationTestBody:
             return "テスト通知が正常に届きました。クォータ回復時に通知されます。"
-        case .notificationPermissionDenied:
-            return "macOSの [システム設定] > [通知] で Antigravity Quota の通知を許可してください。"
         case .notificationPermissionRequired:
             return "通知権限が必要です"
         case .notificationPermissionDescription:
@@ -135,8 +119,6 @@ extension LocalizedStringKey {
             return "macOS システム設定を開く"
         case .requestPermission:
             return "通知権限を許可"
-        case .notificationPermissionGranted:
-            return "macOS システム通知が許可されています。"
             
         case .remoteTab:
             return "リモート"

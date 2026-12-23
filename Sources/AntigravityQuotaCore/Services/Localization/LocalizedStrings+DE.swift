@@ -18,8 +18,6 @@ extension LocalizedStringKey {
             return "In den Kompaktmodus wechseln"
         case .tooltipSwitchToStandard:
             return "In den Standardmodus wechseln"
-        case .tooltipSwitchLanguage:
-            return "Sprache wechseln"
             
         case .loadingQuota:
             return "Kontingentdetails werden geladen..."
@@ -90,14 +88,6 @@ extension LocalizedStringKey {
             return "Nur Symbol"
         case .menuBarGaugeSource:
             return "Ziel für Kreisdiagramm"
-        case .gaugeGemini5h:
-            return "Gemini (5 Stunden)"
-        case .gaugeGeminiWeekly:
-            return "Gemini (Wöchentlich)"
-        case .gaugeClaude5h:
-            return "Claude / GPT (5 Stunden)"
-        case .gaugeClaudeWeekly:
-            return "Claude / GPT (Wöchentlich)"
         case .popoverStyle:
             return "Popover-Stil"
         case .standardMode:
@@ -113,10 +103,6 @@ extension LocalizedStringKey {
             return "5-Stunden-Kontingent-Reset-Mitteilung"
         case .notifyWeekly:
             return "Wöchentliche Kontingent-Reset-Mitteilung"
-        case .timeSensitiveAlert:
-            return "Dringliche Mitteilung (Fokus durchbrechen)"
-        case .timeSensitiveDescription:
-            return "Mitteilungen auch im Nicht-Stören- oder Fokusmodus sofort als Banner anzeigen."
         case .sendTestNotification:
             return "Testmitteilung senden"
         case .notificationTitleRefilled:
@@ -125,8 +111,6 @@ extension LocalizedStringKey {
             return "Das \(window)-Kontingent für \(model) wurde auf 100% aufgefüllt. Sie können weiterarbeiten!"
         case .notificationTestBody:
             return "Testmitteilung erfolgreich empfangen. Sie werden bei Kontingent-Resets benachrichtigt."
-        case .notificationPermissionDenied:
-            return "Bitte Mitteilungen für Antigravity Quota in den macOS-Systemeinstellungen > Mitteilungen erlauben."
         case .notificationPermissionRequired:
             return "Mitteilungsberechtigung erforderlich"
         case .notificationPermissionDescription:
@@ -135,8 +119,6 @@ extension LocalizedStringKey {
             return "macOS-Systemeinstellungen öffnen"
         case .requestPermission:
             return "Mitteilungen erlauben"
-        case .notificationPermissionGranted:
-            return "macOS-Mitteilungen sind aktiviert und aktiv."
             
         case .remoteTab:
             return "Remote"

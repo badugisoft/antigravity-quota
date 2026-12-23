@@ -107,17 +107,6 @@ public final class LocalizationManager: ObservableObject {
         self.currentLanguage = AppLanguage.currentPreference
     }
     
-    /// Cycles to the next supported language.
-    public func toggleLanguage() {
-        let all = AppLanguage.allCases
-        if let index = all.firstIndex(of: currentLanguage) {
-            let nextIndex = (index + 1) % all.count
-            currentLanguage = all[nextIndex]
-        } else {
-            currentLanguage = .en
-        }
-    }
-    
     // MARK: - Localized Strings Lookup
     
     public func string(_ key: LocalizedStringKey) -> String {
@@ -136,7 +125,6 @@ public enum LocalizedStringKey {
     // Header & Tooltips
     case tooltipSwitchToCompact
     case tooltipSwitchToStandard
-    case tooltipSwitchLanguage
     
     // Empty & Connection States
     case loadingQuota
@@ -181,10 +169,6 @@ public enum LocalizedStringKey {
     case menuBarIconAndText
     case menuBarIconOnly
     case menuBarGaugeSource
-    case gaugeGemini5h
-    case gaugeGeminiWeekly
-    case gaugeClaude5h
-    case gaugeClaudeWeekly
     case popoverStyle
     case standardMode
     case compactMode
@@ -194,18 +178,14 @@ public enum LocalizedStringKey {
     case enableNotifications
     case notifyFiveHour
     case notifyWeekly
-    case timeSensitiveAlert
-    case timeSensitiveDescription
     case sendTestNotification
     case notificationTitleRefilled
     case notificationBodyRefilled(model: String, window: String)
     case notificationTestBody
-    case notificationPermissionDenied
     case notificationPermissionRequired
     case notificationPermissionDescription
     case openSystemSettings
     case requestPermission
-    case notificationPermissionGranted
     
     // Remote SSH Sync
     case remoteTab
@@ -249,19 +229,51 @@ public enum LocalizedStringKey {
 extension Date {
     /// Formats time with medium precision (hours, minutes, seconds) localized to the specified language.
     public func formattedTime(for language: AppLanguage) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = language.locale
-        formatter.timeStyle = .medium
-        formatter.dateStyle = .none
-        return formatter.string(from: self)
+        LocalizedTimeFormatterCache.string(from: self, for: language, style: .medium)
     }
     
     /// Formats time with short precision (hours, minutes) localized to the specified language.
     public func formattedShortTime(for language: AppLanguage) -> String {
+        LocalizedTimeFormatterCache.string(from: self, for: language, style: .short)
+    }
+}
+
+private enum LocalizedTimeFormatterCache {
+    private static let lock = NSLock()
+    private static var mediumFormatters: [AppLanguage: DateFormatter] = [:]
+    private static var shortFormatters: [AppLanguage: DateFormatter] = [:]
+    
+    static func string(from date: Date, for language: AppLanguage, style: DateFormatter.Style) -> String {
+        lock.lock()
+        defer { lock.unlock() }
+        
+        let formatter: DateFormatter
+        if style == .medium {
+            if let cached = mediumFormatters[language] {
+                formatter = cached
+            } else {
+                let created = makeFormatter(for: language, style: .medium)
+                mediumFormatters[language] = created
+                formatter = created
+            }
+        } else {
+            if let cached = shortFormatters[language] {
+                formatter = cached
+            } else {
+                let created = makeFormatter(for: language, style: .short)
+                shortFormatters[language] = created
+                formatter = created
+            }
+        }
+        return formatter.string(from: date)
+    }
+    
+    private static func makeFormatter(for language: AppLanguage, style: DateFormatter.Style) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.locale = language.locale
-        formatter.timeStyle = .short
+        formatter.timeStyle = style
         formatter.dateStyle = .none
-        return formatter.string(from: self)
+        formatter.timeZone = .autoupdatingCurrent
+        return formatter
     }
 }

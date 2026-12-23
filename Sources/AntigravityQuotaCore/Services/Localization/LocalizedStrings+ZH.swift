@@ -18,8 +18,6 @@ extension LocalizedStringKey {
             return "切换至紧凑模式"
         case .tooltipSwitchToStandard:
             return "切换至标准模式"
-        case .tooltipSwitchLanguage:
-            return "切换语言"
             
         case .loadingQuota:
             return "正在加载配额详情..."
@@ -90,14 +88,6 @@ extension LocalizedStringKey {
             return "仅图标"
         case .menuBarGaugeSource:
             return "圆环刻度显示目标"
-        case .gaugeGemini5h:
-            return "Gemini（5小时）"
-        case .gaugeGeminiWeekly:
-            return "Gemini（每周）"
-        case .gaugeClaude5h:
-            return "Claude / GPT（5小时）"
-        case .gaugeClaudeWeekly:
-            return "Claude / GPT（每周）"
         case .popoverStyle:
             return "弹出窗口样式"
         case .standardMode:
@@ -113,10 +103,6 @@ extension LocalizedStringKey {
             return "5小时配额重置提醒"
         case .notifyWeekly:
             return "每周配额重置提醒"
-        case .timeSensitiveAlert:
-            return "时间敏感通知（穿透专注模式）"
-        case .timeSensitiveDescription:
-            return "在勿扰模式或专注模式下也立即显示横幅通知。"
         case .sendTestNotification:
             return "发送测试通知"
         case .notificationTitleRefilled:
@@ -125,8 +111,6 @@ extension LocalizedStringKey {
             return "\(model) 的 \(window) 配额已恢复至 100%。您可以继续使用！"
         case .notificationTestBody:
             return "测试通知接收成功。配额重置时您将收到提醒。"
-        case .notificationPermissionDenied:
-            return "请在 macOS [系统设置] > [通知] 中允许 Antigravity Quota 的通知。"
         case .notificationPermissionRequired:
             return "需要通知权限"
         case .notificationPermissionDescription:
@@ -135,8 +119,6 @@ extension LocalizedStringKey {
             return "打开 macOS 系统设置"
         case .requestPermission:
             return "允许通知权限"
-        case .notificationPermissionGranted:
-            return "macOS 系统通知已启用。"
             
         case .remoteTab:
             return "远程"

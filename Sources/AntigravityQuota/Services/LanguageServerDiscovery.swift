@@ -18,8 +18,21 @@ public final class LanguageServerDiscovery {
     
     private var cachedEndpoint: LanguageServerEndpoint?
     private var lastCheckTime: Date = .distantPast
+    let session: URLSession
     
-    public init() {}
+    public init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 1.0
+        config.urlCache = nil
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.httpCookieStorage = nil
+        config.urlCredentialStorage = nil
+        self.session = URLSession(configuration: config, delegate: SelfSignedDelegate(), delegateQueue: nil)
+    }
+    
+    deinit {
+        session.invalidateAndCancel()
+    }
     
     /// Discovers the active Antigravity language_server endpoint.
     /// Cached endpoint is verified before returning to minimize overhead.
@@ -134,7 +147,7 @@ public final class LanguageServerDiscovery {
         
         let pipe = Pipe()
         task.standardOutput = pipe
-        task.standardError = Pipe()
+        task.standardError = FileHandle.nullDevice
         
         do {
             try task.run()
@@ -164,7 +177,7 @@ public final class LanguageServerDiscovery {
         
         let pipe = Pipe()
         task.standardOutput = pipe
-        task.standardError = Pipe()
+        task.standardError = FileHandle.nullDevice
         
         var ports: [Int] = []
         
@@ -203,7 +216,7 @@ public final class LanguageServerDiscovery {
         
         let pipe = Pipe()
         task.standardOutput = pipe
-        task.standardError = Pipe()
+        task.standardError = FileHandle.nullDevice
         
         var ports: [Int] = []
         
@@ -253,11 +266,6 @@ public final class LanguageServerDiscovery {
         request.setValue(endpoint.csrfToken, forHTTPHeaderField: "x-codeium-csrf-token")
         request.httpBody = "{}".data(using: .utf8)
         
-        let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 1.0
-        
-        let session = URLSession(configuration: config, delegate: SelfSignedDelegate(), delegateQueue: nil)
-        
         do {
             let (_, response) = try await session.data(for: request)
             if let httpRes = response as? HTTPURLResponse, httpRes.statusCode == 200 {
@@ -272,7 +280,7 @@ public final class LanguageServerDiscovery {
 }
 
 /// URLSession delegate allowing local self-signed certificates.
-private final class SelfSignedDelegate: NSObject, URLSessionDelegate {
+final class SelfSignedDelegate: NSObject, URLSessionDelegate {
     func urlSession(
         _ session: URLSession,
         didReceive challenge: URLAuthenticationChallenge,

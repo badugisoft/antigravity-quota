@@ -17,7 +17,6 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
         guard isSupported else { return nil }
         return UNUserNotificationCenter.current()
     }
-    private var notifiedKeys = Set<String>()
     
     public override init() {
         super.init()
@@ -143,81 +142,6 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
             let refillIds = requests.map(\.identifier).filter { $0.hasPrefix("quota-refill-") }
             if !refillIds.isEmpty {
                 center.removePendingNotificationRequests(withIdentifiers: refillIds)
-            }
-        }
-    }
-    
-    /// Sends a local notification when a quota bucket is refilled.
-    public func notifyQuotaRefilled(
-        modelName: String,
-        window: String,
-        resetKey: String,
-        settings: AppSettings = .shared,
-        language: AppLanguage = AppLanguage.currentPreference
-    ) {
-        guard settings.notifyQuotaRefilled else { return }
-        guard let center = center else { return }
-        
-        // Filter by window type
-        let isWeekly = window.lowercased().contains("week") || resetKey.lowercased().contains("week")
-        if isWeekly && !settings.notifyWeeklyReset { return }
-        if !isWeekly && !settings.notifyFiveHourReset { return }
-        
-        // Prevent duplicate notification for the exact same reset window
-        guard !notifiedKeys.contains(resetKey) else { return }
-        notifiedKeys.insert(resetKey)
-        
-        center.getNotificationSettings { [weak self] currentSettings in
-            guard let self = self else { return }
-            
-            if currentSettings.authorizationStatus == .authorized || currentSettings.authorizationStatus == .provisional {
-                self.dispatchRefillNotification(
-                    modelName: modelName,
-                    window: window,
-                    resetKey: resetKey,
-                    settings: settings,
-                    language: language
-                )
-            } else if currentSettings.authorizationStatus == .notDetermined {
-                self.requestAuthorization { granted in
-                    if granted {
-                        self.dispatchRefillNotification(
-                            modelName: modelName,
-                            window: window,
-                            resetKey: resetKey,
-                            settings: settings,
-                            language: language
-                        )
-                    }
-                }
-            }
-        }
-    }
-    
-    private func dispatchRefillNotification(
-        modelName: String,
-        window: String,
-        resetKey: String,
-        settings: AppSettings,
-        language: AppLanguage
-    ) {
-        guard let center = center else { return }
-        let content = UNMutableNotificationContent()
-        content.title = LocalizedStringKey.notificationTitleRefilled.string(for: language)
-        content.body = LocalizedStringKey.notificationBodyRefilled(model: modelName, window: window).string(for: language)
-        content.sound = .default
-        
-        // Use a short 0.2s trigger so macOS usernoted daemon schedules it cleanly
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 0.2, repeats: false)
-        let request = UNNotificationRequest(
-            identifier: "quota-refill-\(resetKey)-\(UUID().uuidString)",
-            content: content,
-            trigger: trigger
-        )
-        
-        center.add(request) { error in
-            if let error = error {
-                print("[NotificationManager] Error delivering refill notification: \(error.localizedDescription)")
             }
         }
     }

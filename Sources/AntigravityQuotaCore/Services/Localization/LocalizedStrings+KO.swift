@@ -18,8 +18,6 @@ extension LocalizedStringKey {
             return "컴팩트 모드로 전환"
         case .tooltipSwitchToStandard:
             return "기본 모드로 전환"
-        case .tooltipSwitchLanguage:
-            return "언어 변경 (현재 언어: 한국어)"
             
         case .loadingQuota:
             return "쿼터 정보를 불러오는 중..."
@@ -90,14 +88,6 @@ extension LocalizedStringKey {
             return "아이콘만 표시"
         case .menuBarGaugeSource:
             return "원형 게이지 표시 기준"
-        case .gaugeGemini5h:
-            return "Gemini (5시간)"
-        case .gaugeGeminiWeekly:
-            return "Gemini (일주일)"
-        case .gaugeClaude5h:
-            return "Claude / GPT (5시간)"
-        case .gaugeClaudeWeekly:
-            return "Claude / GPT (일주일)"
         case .popoverStyle:
             return "팝오버 모드"
         case .standardMode:
@@ -113,10 +103,6 @@ extension LocalizedStringKey {
             return "5시간 쿼터 충전 알림"
         case .notifyWeekly:
             return "일주일 쿼터 충전 알림"
-        case .timeSensitiveAlert:
-            return "시간 민감 알림 (집중 모드 관통)"
-        case .timeSensitiveDescription:
-            return "방해금지 및 집중 모드 중에도 화면에 즉시 알림 배너를 표시합니다."
         case .sendTestNotification:
             return "테스트 알림 보내기"
         case .notificationTitleRefilled:
@@ -125,8 +111,6 @@ extension LocalizedStringKey {
             return "\(model)의 \(window) 쿼터가 100% 충전되었습니다. 다시 작업하실 수 있습니다!"
         case .notificationTestBody:
             return "알림이 정상적으로 수신되었습니다. 쿼터 완충 시 알림을 받으실 수 있습니다."
-        case .notificationPermissionDenied:
-            return "macOS [시스템 설정] > [알림]에서 Antigravity Quota 알림을 허용해 주세요."
         case .notificationPermissionRequired:
             return "알림 권한 필요"
         case .notificationPermissionDescription:
@@ -135,8 +119,6 @@ extension LocalizedStringKey {
             return "macOS 시스템 설정 열기"
         case .requestPermission:
             return "알림 권한 허용하기"
-        case .notificationPermissionGranted:
-            return "macOS 시스템 알림이 허용되어 있습니다."
             
         case .remoteTab:
             return "원격"

@@ -269,10 +269,9 @@ public final class QuotaViewModel: ObservableObject {
         errorMessage = nil
         
         do {
-            let localEndpoint = await LanguageServerDiscovery.shared.discoverEndpoint()
-            let isRemote = (localEndpoint == nil && settings.enableRemoteSSH && !settings.remoteSSHHost.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            
-            let data = try await service.fetchQuotaSummary()
+            let result = try await service.fetchQuotaSummaryWithSource()
+            let data = result.data
+            let isRemote = result.isRemote
             
             let wasRemote = self.isRemoteConnection
             self.isRemoteConnection = isRemote
