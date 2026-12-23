@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-23
+
+### Fixed
+- Fixed a severe `URLSession` memory leak caused by creating un-invalidated `URLSession` instances on every polling and endpoint-verification request (`QuotaService`, `LanguageServerDiscovery`); both services now reuse a single ephemeral `URLSession` with in-memory cache/cookie/credential stores disabled and call `invalidateAndCancel()` on `deinit`.
+- Replaced unread `standardError = Pipe()` allocations with `FileHandle.nullDevice` in local process discovery (`LanguageServerDiscovery`).
+
+### Changed
+- Eliminated duplicate `discoverEndpoint()` calls per poll via `QuotaServiceProtocol.fetchQuotaSummaryWithSource()` (`QuotaService`, `QuotaViewModel`).
+- Cached `ISO8601DateFormatter` and localized `DateFormatter` instances behind thread-safe locks with `.autoupdatingCurrent` time zones (`QuotaModel`, `LocalizationManager`).
+- Removed unused legacy notification and localization code (`NotificationManager`, `LocalizationManager`, `LocalizedStrings+*`) and deduplicated `SelfSignedDelegate`.
+
 ## [1.5.1] - 2026-12-07
 
 ### Fixed
@@ -110,7 +121,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multi-language support for 7 languages (`EN`, `KO`, `ZH`, `JA`, `DE`, `FR`, `ES`).
 - Automated GitHub Actions release workflow with `.dmg` and `.zip` packaging.
 
-[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.0...v1.4.1
