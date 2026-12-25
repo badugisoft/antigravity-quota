@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-23
+
+### Fixed
+- Eliminated unnecessary 1-second SwiftUI popover re-renders while the menu bar popover is closed, reducing idle CPU usage to ~0% while preserving immediate countdown refresh on open and 10-second background refill/burst checks (`QuotaViewModel`, `AppDelegate`).
+
+### Changed
+- Added automatic single-retry GitHub Actions workflow (`release-retry.yml`) after 15 minutes when a tag-pushed `Release` run is canceled due to GitHub-hosted macOS runner unavailability.
+
 ## [1.5.2] - 2026-12-23
 
 ### Fixed
@@ -121,7 +129,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multi-language support for 7 languages (`EN`, `KO`, `ZH`, `JA`, `DE`, `FR`, `ES`).
 - Automated GitHub Actions release workflow with `.dmg` and `.zip` packaging.
 
-[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/badugisoft/antigravity-quota/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/badugisoft/antigravity-quota/compare/v1.4.1...v1.5.0

@@ -9,7 +9,7 @@ cd "$ROOT_DIR"
 swift build -c release
 
 APP_NAME="Antigravity Quota.app"
-APP_VERSION="${APP_VERSION:-1.5.2}"
+APP_VERSION="${APP_VERSION:-1.5.3}"
 BASE_VERSION="${APP_VERSION%%-*}"
 IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
 BUILD_NUMBER=$((10#${MAJOR:-0} * 10000 + 10#${MINOR:-0} * 100 + 10#${PATCH:-0}))
