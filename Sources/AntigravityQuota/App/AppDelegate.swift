@@ -117,6 +117,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelega
     private func showPopover(_ sender: AnyObject?) {
         guard let button = statusItem.button else { return }
         
+        viewModel.setPopoverVisible(true)
         updatePopoverSize()
         
         // Refresh quota immediately upon opening the popover
@@ -254,6 +255,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelega
         isPopoverOpening = false
         hasPendingClose = false
         pendingCloseSender = nil
+        viewModel.setPopoverVisible(false)
         removeEventMonitors()
     }
 }

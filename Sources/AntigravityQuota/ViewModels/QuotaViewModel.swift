@@ -33,6 +33,7 @@ public final class QuotaViewModel: ObservableObject {
     private var refreshTimer: AnyCancellable?
     private var countdownTimer: AnyCancellable?
     private var cancellables = Set<AnyCancellable>()
+    public private(set) var isPopoverVisible: Bool = false
     
     // AI Burst Activity tracking
     public let burstDuration: TimeInterval = 180.0 // 3 minutes cooldown
@@ -190,12 +191,35 @@ public final class QuotaViewModel: ObservableObject {
     // MARK: - Timers & Adaptive Polling
     
     public func startTimers() {
-        // Update currentNow every second for live countdown clocks, refill checks & burst expiry
-        countdownTimer = Timer.publish(every: 1.0, on: .main, in: .common)
+        restartCountdownTimer()
+        restartRefreshTimer()
+    }
+    
+    /// Adjusts countdown timer frequency based on popover visibility to avoid background SwiftUI re-renders.
+    public func setPopoverVisible(_ visible: Bool) {
+        guard isPopoverVisible != visible else { return }
+        isPopoverVisible = visible
+        
+        if visible {
+            let now = Date()
+            self.currentNow = now
+            self.checkAndApplyQuotaRefills(at: now)
+        }
+        restartCountdownTimer()
+    }
+    
+    private func restartCountdownTimer() {
+        countdownTimer?.cancel()
+        
+        // 1s UI countdown updates only while popover is visible; 10s lightweight housekeeping while hidden
+        let interval: TimeInterval = isPopoverVisible ? 1.0 : 10.0
+        countdownTimer = Timer.publish(every: interval, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] now in
                 guard let self = self else { return }
-                self.currentNow = now
+                if self.isPopoverVisible {
+                    self.currentNow = now
+                }
                 
                 // Check if any quota has passed its resetTime to optimistically recover and notify
                 self.checkAndApplyQuotaRefills(at: now)
@@ -207,8 +231,6 @@ public final class QuotaViewModel: ObservableObject {
                     }
                 }
             }
-        
-        restartRefreshTimer()
     }
     
     public func activateBurstMode() {

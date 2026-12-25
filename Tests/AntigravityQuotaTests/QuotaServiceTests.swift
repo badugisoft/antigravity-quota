@@ -157,4 +157,38 @@ final class QuotaServiceTests: XCTestCase {
         
         XCTAssertTrue(failures.isEmpty, failures.joined(separator: "\n"))
     }
+    
+    @MainActor
+    func testPopoverVisibilityControlsCurrentNowUpdates() async {
+        final class SimpleMockService: QuotaServiceProtocol {
+            func fetchQuotaSummary() async throws -> QuotaResponseData {
+                QuotaResponseData(groups: [])
+            }
+        }
+        
+        let suiteName = "QuotaServiceTests.Visibility.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        defer { testDefaults.removePersistentDomain(forName: suiteName) }
+        
+        let vm = QuotaViewModel(service: SimpleMockService(), settings: AppSettings(defaults: testDefaults))
+        XCTAssertFalse(vm.isPopoverVisible)
+        
+        let initialNow = vm.currentNow
+        try? await Task.sleep(nanoseconds: 1_150_000_000)
+        XCTAssertEqual(vm.currentNow, initialNow, "currentNow should not tick while popover is hidden")
+        
+        vm.setPopoverVisible(true)
+        XCTAssertTrue(vm.isPopoverVisible)
+        XCTAssertGreaterThan(vm.currentNow, initialNow, "currentNow should refresh immediately when popover opens")
+        
+        let openedNow = vm.currentNow
+        try? await Task.sleep(nanoseconds: 1_150_000_000)
+        XCTAssertGreaterThan(vm.currentNow, openedNow, "currentNow should tick every second while popover is visible")
+        
+        vm.setPopoverVisible(false)
+        XCTAssertFalse(vm.isPopoverVisible)
+        let closedNow = vm.currentNow
+        try? await Task.sleep(nanoseconds: 1_150_000_000)
+        XCTAssertEqual(vm.currentNow, closedNow, "currentNow should stop ticking after popover closes")
+    }
 }
